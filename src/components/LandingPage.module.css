@@ -1,3 +1,269 @@
+/* ── Fullpage section wrappers ── */
+.fpPageHero {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.fpPageHero .hero {
+  flex: 1;
+  min-height: 0;
+  border-radius: 0;
+}
+
+.fpPage {
+  min-height: 100%;
+  padding-top: 78px;
+  background: var(--color-bg-page);
+}
+
+.fpPageDark {
+  min-height: 100%;
+  padding-top: 78px;
+  background: var(--color-bg-page);
+}
+
+.fpPage .sectionHeadingWrap,
+.fpPageDark .sectionHeadingWrap {
+  padding-top: 1.8rem;
+}
+
+/* ── About section ── */
+.fpPageAbout {
+  min-height: 100%;
+  padding-top: 78px;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg-page);
+}
+
+.fpPageAbout .sectionHeadingWrap {
+  padding-top: 0.6rem;
+  margin-bottom: 0;
+}
+
+.fpPageAbout .section {
+  flex: 1;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.fpPageAbout :global(.container) {
+  margin-top: 0;
+  padding-top: 0.75rem;
+  padding-bottom: 1.5rem;
+}
+
+/* Desktop: compact no-scroll layout */
+@media (min-width: 768px) {
+  .fpPageAbout {
+    height: 100%;
+    overflow: hidden;
+  }
+  .fpPageAbout .section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .fpPageAbout :global(.container) {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+}
+
+.aboutParagraph {
+  font-size: 0.875rem;
+  line-height: 1.58;
+  margin-bottom: 0.4rem;
+  color: var(--color-text-main);
+}
+
+.aboutParagraph:last-child {
+  margin-bottom: 0;
+}
+
+/* Desktop image in side column */
+.aboutImageCompact {
+  max-width: 260px;
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  box-shadow: 0 22px 64px rgba(15, 23, 42, 0.12);
+}
+
+/* Mobile image shown above text */
+.aboutImageMobile {
+  max-height: 140px;
+  width: auto;
+  border-radius: 16px;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.1);
+  display: block;
+  margin: 0 auto 1rem;
+}
+
+/* ── Issues section — 3-col × 4-row fill ── */
+.fpPageIssues {
+  height: 100%;
+  padding-top: 78px;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg-page);
+  overflow: hidden;
+}
+
+.fpPageIssues .sectionHeadingWrap {
+  padding-top: 0.6rem;
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+
+.fpPageIssues .section {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.fpPageIssues :global(.container) {
+  margin-top: 0;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.fpPageIssues .issuesGrid {
+  flex: 1;
+  min-height: 0;
+  margin-top: 0;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 0.55rem;
+}
+
+.fpPageIssues .issuesGrid :global(.fade-in-card) {
+  height: 100%;
+}
+
+.fpPageIssues .issueTile {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-lg);
+  padding: 0.4rem 0.6rem;
+  font-size: clamp(0.8rem, 1.3vw, 1rem);
+}
+
+/* Centre the lone last tile in column 2 */
+.fpPageIssues .issuesGrid > *:last-child {
+  grid-column: 2;
+}
+
+@media (max-width: 767px) {
+  .fpPageIssues {
+    min-height: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .fpPageIssues .issuesGrid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: auto;
+    flex: none;
+  }
+  .fpPageIssues .issuesGrid > *:last-child {
+    grid-column: 1 / -1;
+  }
+  .fpPageIssues .issueTile {
+    height: auto;
+    padding: 0.7rem 0.8rem;
+    font-size: 0.82rem;
+  }
+  .fpPageIssues .issuesGrid :global(.fade-in-card) {
+    height: auto;
+  }
+}
+
+/* ── Services section — compact, no-scroll fit ── */
+.fpPageServices {
+  min-height: 100%;
+  padding-top: 78px;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg-page);
+}
+
+@media (min-height: 600px) and (min-width: 400px) {
+  .fpPageServices {
+    height: 100%;
+    overflow: hidden;
+  }
+}
+
+.fpPageServices .sectionHeadingWrap {
+  padding-top: 0.6rem;
+  margin-bottom: 0;
+}
+
+.fpPageServices .section {
+  flex: 1;
+  margin-top: 0;
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.fpPageServices :global(.container) {
+  margin-top: 0;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.fpPageServices .servicesGrid {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.fpPageServices .serviceCard {
+  min-height: 145px;
+  padding: 1rem 1.1rem;
+}
+
+.fpPageServices .serviceIconWrap {
+  width: 44px;
+  height: 44px;
+  margin-bottom: 0.5rem;
+}
+
+.fpPageServices .serviceIconWrap svg {
+  width: 20px;
+  height: 20px;
+}
+
+@media (max-width: 576px) {
+  .fpPageServices .servicesGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+  }
+  .fpPageServices .serviceCard {
+    min-height: 118px;
+    padding: 0.7rem 0.8rem;
+  }
+  .fpPageServices .serviceIconWrap {
+    width: 36px;
+    height: 36px;
+    margin-bottom: 0.35rem;
+  }
+  .fpPageServices .serviceIconWrap svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
 /* ── Hero ── */
 .hero {
   min-height: 580px;
@@ -153,9 +419,9 @@
 
 .sectionHeading {
   color: var(--color-primary-strong);
-  letter-spacing: 0.1em;
+  letter-spacing: 0.06em;
   font-weight: 700;
-  font-size: 0.78rem;
+  font-size: 1.5rem;
   text-transform: uppercase;
   margin-bottom: 0.55rem;
 }

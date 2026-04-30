@@ -9,9 +9,15 @@ const Header = () => {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
+    // For fullpage scroll: section changes fire fp:change; fallback to window.scrollY for normal pages
+    const onFpChange = (e) => setScrolled(e.detail.index > 0);
     const onScroll = () => setScrolled(window.scrollY > 30);
+    window.addEventListener('fp:change', onFpChange);
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    return () => {
+      window.removeEventListener('fp:change', onFpChange);
+      window.removeEventListener('scroll', onScroll);
+    };
   }, []);
 
   const bookNow = (e) => {
@@ -22,7 +28,7 @@ const Header = () => {
   };
 
   return (
-    <nav className={`navbar navbar-expand-lg navbar-light sticky-top${scrolled ? ' navbar-scrolled' : ''}`}>
+    <nav className={`navbar navbar-expand-lg navbar-light fixed-top${scrolled ? ' navbar-scrolled' : ''}`}>
       <div className="container">
         <FallbackImage src="/mb.png" alt="Logo" style={{ maxWidth: '68px', height: 'auto', margin: '0 12px 0 0', display: 'block' }} />
         <a className="navbar-brand" href="#about">Mitra Behboudi</a>
