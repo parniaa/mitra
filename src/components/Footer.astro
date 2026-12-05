@@ -24,7 +24,10 @@ const year = new Date().getFullYear();
     </div>
     <div>
       <h2>{fa ? 'مناطق' : 'Areas'}</h2>
-      <ul>{areas.map((s) => <li><a href={`${prefix}${s.slug}`}>{fa ? s.fa.nav : s.en.nav}</a></li>)}</ul>
+      <ul>
+        {areas.map((s) => <li><a href={`${prefix}${s.slug}`}>{fa ? s.fa.nav : s.en.nav}</a></li>)}
+        <li><a href="/fa/articles" lang="fa">مقالات فارسی</a></li>
+      </ul>
     </div>
   </div>
   <div class="social-links">
