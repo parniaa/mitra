@@ -1,4 +1,2 @@
-/* /index.html 200
-
-
-
+# The old React build served /sitemap.xml; Astro writes /sitemap-index.xml.
+/sitemap.xml  /sitemap-index.xml  301

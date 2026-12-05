@@ -1,0 +1,543 @@
+// Service and area pages, one entry per topic, each in English and Persian.
+// Every claim here must stay true of Mitra's practice and within CRPO advertising
+// rules: no testimonials, no promised outcomes, no "best"/"expert" superlatives.
+
+export type Section = { h: string; p?: string[]; list?: string[] };
+export type TopicCopy = {
+  title: string;       // <title>, under ~60 characters
+  description: string; // meta description, under ~155 characters
+  h1: string;
+  nav: string;         // short label for menus and link lists
+  intro: string[];
+  sections: Section[];
+};
+export type Topic = { slug: string; kind: 'service' | 'area'; en: TopicCopy; fa: TopicCopy };
+
+const WAYS_EN: Section = {
+  h: 'How sessions work',
+  list: [
+    'A free 15-minute phone or video consultation to see if we are a good fit.',
+    'Sessions by secure video anywhere in Ontario. In-person availability is limited.',
+    'Therapy in English or Persian (Farsi), whichever feels more natural to you.',
+    'Many extended health plans cover services from a Registered Psychotherapist (Qualifying). Please check your own plan.',
+  ],
+};
+
+const WAYS_FA: Section = {
+  h: 'جلسات چگونه برگزار می‌شوند',
+  list: [
+    'یک گفت‌وگوی رایگان ۱۵ دقیقه‌ای تلفنی یا ویدیویی، تا ببینیم همکاری ما مناسب شما هست یا نه.',
+    'جلسات ویدیویی امن برای ساکنان سراسر انتاریو. امکان جلسه حضوری محدود است.',
+    'درمان به زبان فارسی یا انگلیسی، هر کدام که برایتان راحت‌تر است.',
+    'بسیاری از بیمه‌های تکمیلی (extended health) هزینه روان‌درمانگر ثبت‌شده (Qualifying) را پوشش می‌دهند. لطفاً پوشش بیمه خود را بررسی کنید.',
+  ],
+};
+
+export const topics: Topic[] = [
+  {
+    slug: 'anxiety-therapy',
+    kind: 'service',
+    en: {
+      title: 'Anxiety Therapy in Toronto & Online in Ontario',
+      description: 'Therapy for anxiety, worry and panic in English or Persian with Mitra Behboudi, Registered Psychotherapist (Qualifying). Virtual across Ontario.',
+      h1: 'Therapy for Anxiety in Toronto and Across Ontario',
+      nav: 'Anxiety',
+      intro: [
+        'Anxiety can show up as constant worry, a racing mind at night, tension in the body, panic, or avoiding situations that used to feel manageable. It often makes sense once we understand where it comes from, and it can change.',
+        'I work with adults, youth and families who want to understand their anxiety and respond to it differently, in English or in Persian.',
+      ],
+      sections: [
+        {
+          h: 'What we might work on',
+          list: [
+            'Understanding what triggers your anxiety and what keeps it going',
+            'Practical tools to calm the body and settle racing thoughts',
+            'Worry about health, work, relationships or the future',
+            'Panic and the fear of having another panic attack',
+            'Anxiety linked to immigration, settling in, or being far from family',
+          ],
+        },
+        {
+          h: 'My approach',
+          p: [
+            'I draw on Cognitive Behavioural Therapy (CBT), Acceptance and Commitment Therapy (ACT), Dialectical Behaviour Therapy (DBT) skills, Internal Family Systems (IFS) and mindfulness. When it helps, I also use art-based and expressive work for feelings that are hard to put into words.',
+            'We go at your pace. Together we decide what to focus on and check regularly whether therapy is helping.',
+          ],
+        },
+        WAYS_EN,
+      ],
+    },
+    fa: {
+      title: 'درمان اضطراب به زبان فارسی در تورنتو و انتاریو',
+      description: 'روان‌درمانی اضطراب، نگرانی و حملات پانیک به زبان فارسی با میترا بهبودی، روان‌درمانگر ثبت‌شده در انتاریو. جلسات آنلاین در سراسر انتاریو.',
+      h1: 'درمان اضطراب به زبان فارسی در تورنتو و انتاریو',
+      nav: 'اضطراب',
+      intro: [
+        'اضطراب می‌تواند به شکل نگرانی مداوم، ذهن شلوغ در شب، تنش در بدن، حملات پانیک یا دوری از موقعیت‌هایی که قبلاً ساده بودند خودش را نشان دهد. وقتی ریشه آن را بهتر بشناسیم، معمولاً معنا پیدا می‌کند و قابل تغییر است.',
+        'من با بزرگسالان، نوجوانان و خانواده‌هایی کار می‌کنم که می‌خواهند اضطراب خود را بهتر بفهمند و راه تازه‌ای برای برخورد با آن پیدا کنند؛ به زبان فارسی یا انگلیسی.',
+      ],
+      sections: [
+        {
+          h: 'روی چه چیزهایی کار می‌کنیم',
+          list: [
+            'شناختن عواملی که اضطراب را شروع می‌کنند و ادامه می‌دهند',
+            'ابزارهای عملی برای آرام کردن بدن و ذهن',
+            'نگرانی درباره سلامتی، کار، رابطه یا آینده',
+            'حملات پانیک و ترس از تکرار آن',
+            'اضطراب مربوط به مهاجرت، جاافتادن در کشور جدید یا دوری از خانواده',
+          ],
+        },
+        {
+          h: 'رویکرد من',
+          p: [
+            'از درمان شناختی‌رفتاری (CBT)، درمان مبتنی بر پذیرش و تعهد (ACT)، مهارت‌های رفتاردرمانی دیالکتیکی (DBT)، سیستم‌های خانواده درونی (IFS) و ذهن‌آگاهی استفاده می‌کنم. هر جا مفید باشد، از کار هنری و بیانگر هم برای احساساتی که در قالب کلمات نمی‌گنجند کمک می‌گیرم.',
+            'با سرعت شما پیش می‌رویم. با هم تصمیم می‌گیریم روی چه چیزی تمرکز کنیم و مرتب بررسی می‌کنیم که درمان به شما کمک می‌کند یا نه.',
+          ],
+        },
+        WAYS_FA,
+      ],
+    },
+  },
+  {
+    slug: 'depression-therapy',
+    kind: 'service',
+    en: {
+      title: 'Depression Therapy in Toronto & Online in Ontario',
+      description: 'Support for low mood, depression, grief and loss in English or Persian with Mitra Behboudi, Registered Psychotherapist (Qualifying), Toronto.',
+      h1: 'Therapy for Depression and Low Mood',
+      nav: 'Depression',
+      intro: [
+        'Depression can feel like heaviness, numbness, exhaustion, or losing interest in things that used to matter. It can follow a loss or a big change, or arrive without a clear reason.',
+        'Therapy offers a steady space to make sense of what you are carrying and to find small, realistic steps back toward energy and connection.',
+      ],
+      sections: [
+        {
+          h: 'What we might work on',
+          list: [
+            'Low mood, low motivation and withdrawing from others',
+            'Grief and loss, including losses that come with migration',
+            'Harsh self-criticism and low self-esteem',
+            'Rebuilding routines, rest and meaningful activity',
+            'Life transitions such as a new country, career change or becoming a parent',
+          ],
+        },
+        {
+          h: 'My approach',
+          p: [
+            'I combine CBT, ACT, IFS and mindfulness-based practices with a warm, strengths-based stance. Creative and art-based work can help when words feel out of reach.',
+            'If you are in crisis or thinking about ending your life, please call or text 9-8-8 (Suicide Crisis Helpline, available 24/7 across Canada) or go to your nearest emergency department. Therapy is not an emergency service.',
+          ],
+        },
+        WAYS_EN,
+      ],
+    },
+    fa: {
+      title: 'درمان افسردگی به زبان فارسی در تورنتو و انتاریو',
+      description: 'حمایت برای افسردگی، خلق پایین، سوگ و فقدان به زبان فارسی با میترا بهبودی، روان‌درمانگر ثبت‌شده در تورنتو. جلسات آنلاین در انتاریو.',
+      h1: 'درمان افسردگی و خلق پایین به زبان فارسی',
+      nav: 'افسردگی',
+      intro: [
+        'افسردگی ممکن است مثل سنگینی، بی‌حسی، خستگی یا از دست دادن علاقه به چیزهایی باشد که قبلاً برایتان مهم بودند. گاهی بعد از یک فقدان یا تغییر بزرگ می‌آید و گاهی بی‌دلیلِ روشن.',
+        'روان‌درمانی فضایی امن و پایدار است تا آنچه را با خود حمل می‌کنید بفهمید و قدم‌های کوچک و واقع‌بینانه‌ای به سوی انرژی و ارتباط دوباره بردارید.',
+      ],
+      sections: [
+        {
+          h: 'روی چه چیزهایی کار می‌کنیم',
+          list: [
+            'خلق پایین، بی‌انگیزگی و کناره‌گیری از دیگران',
+            'سوگ و فقدان، از جمله فقدان‌هایی که با مهاجرت همراه است',
+            'خودانتقادی شدید و عزت نفس پایین',
+            'بازسازی روال روزانه، استراحت و فعالیت‌های معنادار',
+            'گذارهای زندگی مثل مهاجرت، تغییر شغل یا والد شدن',
+          ],
+        },
+        {
+          h: 'رویکرد من',
+          p: [
+            'از CBT، ACT، IFS و تمرین‌های ذهن‌آگاهی در کنار نگاهی گرم و مبتنی بر نقاط قوت استفاده می‌کنم. وقتی کلمات کافی نیستند، کار خلاق و هنری می‌تواند کمک کند.',
+            'اگر در بحران هستید یا به پایان دادن به زندگی خود فکر می‌کنید، با شماره ۹-۸-۸ تماس بگیرید یا پیامک بزنید (خط کمک بحران خودکشی، ۲۴ ساعته در سراسر کانادا) یا به نزدیک‌ترین اورژانس بروید. روان‌درمانی خدمات اورژانسی نیست.',
+          ],
+        },
+        WAYS_FA,
+      ],
+    },
+  },
+  {
+    slug: 'trauma-therapy',
+    kind: 'service',
+    en: {
+      title: 'Trauma-Informed Therapy in Toronto | Mitra Behboudi',
+      description: 'Trauma-informed psychotherapy in English or Persian for difficult experiences, loss and displacement. Virtual across Ontario, based in Toronto.',
+      h1: 'Trauma-Informed Therapy in Toronto and Online',
+      nav: 'Trauma',
+      intro: [
+        'Difficult experiences can stay with us long after they end: in our sleep, our relationships, our sense of safety, or our body. Trauma-informed therapy starts with safety and choice, so you stay in control of what we explore and when.',
+        'Part of my experience is supporting refugees and newcomers through displacement and complex life transitions, and I understand how migration can add layers to trauma.',
+      ],
+      sections: [
+        {
+          h: 'What we might work on',
+          list: [
+            'Feeling on edge, unsafe or disconnected',
+            'Painful memories and the reactions they bring',
+            'Loss, displacement and the experience of leaving home',
+            'Rebuilding trust in yourself and others',
+            'Grounding skills to manage overwhelming feelings',
+          ],
+        },
+        {
+          h: 'My approach',
+          p: [
+            'I use a collaborative, trauma-informed approach that draws on IFS, DBT skills, mindfulness and art therapy. Art and expressive work can offer a gentler way in when talking directly feels like too much.',
+            'We build stability and coping first. There is no pressure to share more than you are ready to.',
+          ],
+        },
+        WAYS_EN,
+      ],
+    },
+    fa: {
+      title: 'درمان تروما به زبان فارسی در تورنتو و انتاریو',
+      description: 'روان‌درمانی آگاه به تروما به زبان فارسی برای تجربه‌های دشوار، فقدان و مهاجرت اجباری. جلسات آنلاین در سراسر انتاریو.',
+      h1: 'روان‌درمانی آگاه به تروما به زبان فارسی',
+      nav: 'تروما',
+      intro: [
+        'تجربه‌های دشوار ممکن است مدت‌ها بعد از تمام شدنشان با ما بمانند: در خواب، در رابطه‌ها، در احساس امنیت یا در بدن. درمان آگاه به تروما با امنیت و حق انتخاب شروع می‌شود؛ یعنی اختیار اینکه چه چیزی و چه زمانی را بررسی کنیم با شماست.',
+        'بخشی از تجربه کاری من حمایت از پناهندگان و تازه‌واردان در دوره‌های جابه‌جایی و گذارهای پیچیده زندگی بوده است و می‌دانم مهاجرت چگونه می‌تواند لایه‌های تازه‌ای به تروما اضافه کند.',
+      ],
+      sections: [
+        {
+          h: 'روی چه چیزهایی کار می‌کنیم',
+          list: [
+            'احساس گوش‌به‌زنگی، ناامنی یا جدا افتادن',
+            'خاطرات دردناک و واکنش‌هایی که به همراه دارند',
+            'فقدان، آوارگی و تجربه ترک وطن',
+            'بازسازی اعتماد به خود و دیگران',
+            'مهارت‌های آرام‌سازی برای مدیریت احساسات شدید',
+          ],
+        },
+        {
+          h: 'رویکرد من',
+          p: [
+            'رویکرد من مشارکتی و آگاه به تروماست و از IFS، مهارت‌های DBT، ذهن‌آگاهی و هنردرمانی بهره می‌گیرد. وقتی صحبت مستقیم سخت است، کار هنری و بیانگر می‌تواند راه ملایم‌تری باشد.',
+            'ابتدا ثبات و مهارت‌های کنار آمدن را می‌سازیم. هیچ فشاری برای گفتن بیش از آنچه آماده‌اید وجود ندارد.',
+          ],
+        },
+        WAYS_FA,
+      ],
+    },
+  },
+  {
+    slug: 'couples-therapy',
+    kind: 'service',
+    en: {
+      title: 'Couples & Relationship Therapy in Toronto (English/Farsi)',
+      description: 'Couples and relationship therapy in English or Persian: communication, conflict, trust and infidelity. Virtual across Ontario, based in Toronto.',
+      h1: 'Couples and Relationship Therapy',
+      nav: 'Couples',
+      intro: [
+        'Relationships can get stuck in the same arguments, distance or hurt. Couples therapy gives both partners a structured, fair space to understand what is happening between you and try new ways of connecting.',
+        'For couples who share a Persian background, or where partners come from different cultures, I can work in English, Persian, or both.',
+      ],
+      sections: [
+        {
+          h: 'What we might work on',
+          list: [
+            'Communication and recurring conflict',
+            'Rebuilding trust, including after infidelity',
+            'Emotional distance and intimacy',
+            'Stress from immigration, family expectations or cultural differences',
+            'Parenting together and family changes',
+          ],
+        },
+        {
+          h: 'My approach',
+          p: [
+            'I help each partner feel heard, slow down reactive patterns, and practise new ways of responding to each other. Sessions are collaborative and practical, and I do not take sides.',
+            'I also offer individual therapy for relationship concerns, and family therapy.',
+          ],
+        },
+        WAYS_EN,
+      ],
+    },
+    fa: {
+      title: 'زوج‌درمانی به زبان فارسی در تورنتو و انتاریو',
+      description: 'زوج‌درمانی و مشاوره رابطه به زبان فارسی: ارتباط، دعوا و تعارض، اعتماد و خیانت. جلسات آنلاین در سراسر انتاریو، مستقر در تورنتو.',
+      h1: 'زوج‌درمانی و مشاوره رابطه به زبان فارسی',
+      nav: 'زوج‌درمانی',
+      intro: [
+        'گاهی رابطه در همان دعواهای تکراری، فاصله یا دلخوری گیر می‌کند. زوج‌درمانی فضایی منظم و منصفانه به هر دو نفر می‌دهد تا بفهمید میان شما چه می‌گذرد و راه‌های تازه‌ای برای ارتباط امتحان کنید.',
+        'برای زوج‌های ایرانی، یا زوج‌هایی که از دو فرهنگ متفاوت می‌آیند، می‌توانم به فارسی، انگلیسی یا هر دو کار کنم.',
+      ],
+      sections: [
+        {
+          h: 'روی چه چیزهایی کار می‌کنیم',
+          list: [
+            'ارتباط و دعواهای تکراری',
+            'بازسازی اعتماد، از جمله بعد از خیانت',
+            'فاصله عاطفی و صمیمیت',
+            'فشارهای مهاجرت، انتظارات خانواده یا تفاوت‌های فرهنگی',
+            'فرزندپروری مشترک و تغییرات خانوادگی',
+          ],
+        },
+        {
+          h: 'رویکرد من',
+          p: [
+            'کمک می‌کنم هر دو نفر شنیده شوند، الگوهای واکنشی را آهسته کنید و شیوه‌های تازه پاسخ دادن به یکدیگر را تمرین کنید. جلسات مشارکتی و کاربردی است و من طرف هیچ‌کس را نمی‌گیرم.',
+            'برای مسائل رابطه، درمان فردی و خانواده‌درمانی هم ارائه می‌دهم.',
+          ],
+        },
+        WAYS_FA,
+      ],
+    },
+  },
+  {
+    slug: 'art-therapy',
+    kind: 'service',
+    en: {
+      title: 'Art Therapy in Toronto & Online | Mitra Behboudi',
+      description: 'Art therapy and expressive psychotherapy in English or Persian with Mitra Behboudi, trained through the Canadian Art Therapy Association.',
+      h1: 'Art Therapy and Expressive Psychotherapy',
+      nav: 'Art therapy',
+      intro: [
+        'Some feelings are hard to say out loud. Art therapy uses simple creative processes such as drawing, colour, collage or images, alongside talking, to explore emotions and experiences in a different way.',
+        'I am an Art Therapist trained through the Canadian Art Therapy Association (CATA). No artistic skill is needed: the focus is on the process and what it brings up, not on making something beautiful.',
+      ],
+      sections: [
+        {
+          h: 'Who it can help',
+          list: [
+            'People who find it hard to put feelings into words',
+            'Trauma, grief and loss',
+            'Anxiety and stress',
+            'Youth and adolescents',
+            'Anyone curious about a more creative way of doing therapy',
+          ],
+        },
+        {
+          h: 'How it fits into sessions',
+          p: [
+            'Art-based work is always optional. Some clients use it in most sessions, others now and then, and some not at all. It can also be done online with simple materials you have at home.',
+          ],
+        },
+        WAYS_EN,
+      ],
+    },
+    fa: {
+      title: 'هنردرمانی به زبان فارسی در تورنتو و آنلاین',
+      description: 'هنردرمانی و روان‌درمانی بیانگر به زبان فارسی با میترا بهبودی، آموزش‌دیده انجمن هنردرمانی کانادا (CATA). جلسات آنلاین در انتاریو.',
+      h1: 'هنردرمانی و روان‌درمانی بیانگر به زبان فارسی',
+      nav: 'هنردرمانی',
+      intro: [
+        'بعضی احساس‌ها را سخت می‌شود به زبان آورد. هنردرمانی از فرایندهای ساده خلاقانه مثل طراحی، رنگ، کلاژ یا تصویر، در کنار گفت‌وگو، استفاده می‌کند تا احساسات و تجربه‌ها را از راهی دیگر بررسی کنیم.',
+        'من هنردرمانگر آموزش‌دیده از طریق انجمن هنردرمانی کانادا (CATA) هستم. به هیچ مهارت هنری نیاز نیست؛ تمرکز روی فرایند و آن چیزی است که برمی‌انگیزد، نه روی ساختن اثری زیبا.',
+      ],
+      sections: [
+        {
+          h: 'برای چه کسانی مفید است',
+          list: [
+            'کسانی که بیان احساسات در قالب کلمات برایشان سخت است',
+            'تروما، سوگ و فقدان',
+            'اضطراب و استرس',
+            'نوجوانان و جوانان',
+            'هر کسی که به شیوه خلاقانه‌تری از درمان علاقه دارد',
+          ],
+        },
+        {
+          h: 'جایگاه آن در جلسات',
+          p: [
+            'کار هنری همیشه اختیاری است. بعضی مراجعان در بیشتر جلسات از آن استفاده می‌کنند، بعضی گاهی و بعضی هرگز. با وسایل ساده‌ای که در خانه دارید، به‌صورت آنلاین هم امکان‌پذیر است.',
+          ],
+        },
+        WAYS_FA,
+      ],
+    },
+  },
+  {
+    slug: 'newcomer-therapy',
+    kind: 'service',
+    en: {
+      title: 'Therapy for Newcomers & Immigrants in Toronto (Farsi)',
+      description: 'Culturally attuned therapy for immigration stress, acculturation and identity, in English or Persian. For newcomers in Toronto and across Ontario.',
+      h1: 'Therapy for Newcomers and Immigration Stress',
+      nav: 'Newcomers',
+      intro: [
+        'Moving to a new country brings opportunity and loss at the same time: language, work, family, status, and the sense of who you are can all shift at once. Many people carry this quietly while trying to hold everything together.',
+        'I have supported refugees and newcomers through complex life transitions, and I offer culturally attuned therapy in Persian and English.',
+      ],
+      sections: [
+        {
+          h: 'What we might work on',
+          list: [
+            'Stress, loneliness and homesickness after immigrating',
+            'Identity and belonging between two cultures',
+            'Changes in roles within the couple or family',
+            'Grief for people and places left behind',
+            'Career setbacks and starting over',
+          ],
+        },
+        {
+          h: 'Why language and culture matter',
+          p: [
+            'Being able to speak in your first language, with someone who understands the cultural context, can make it easier to say what you really feel. You can also switch between Persian and English within a session.',
+          ],
+        },
+        WAYS_EN,
+      ],
+    },
+    fa: {
+      title: 'مشاوره مهاجرت و استرس مهاجرت به زبان فارسی، تورنتو',
+      description: 'روان‌درمانی برای استرس مهاجرت، دلتنگی، هویت و تعلق، به زبان فارسی، برای تازه‌واردان و ایرانیان تورنتو و سراسر انتاریو.',
+      h1: 'روان‌درمانی برای مهاجران و استرس مهاجرت',
+      nav: 'مهاجرت',
+      intro: [
+        'مهاجرت هم فرصت است و هم فقدان: زبان، کار، خانواده، جایگاه اجتماعی و حتی تصویری که از خودمان داریم، همه ممکن است هم‌زمان تغییر کنند. خیلی‌ها این بار را بی‌صدا حمل می‌کنند و سعی می‌کنند همه چیز را سرپا نگه دارند.',
+        'من در کنار پناهندگان و تازه‌واردان در گذارهای پیچیده زندگی کار کرده‌ام و روان‌درمانی متناسب با فرهنگ را به زبان فارسی و انگلیسی ارائه می‌دهم.',
+      ],
+      sections: [
+        {
+          h: 'روی چه چیزهایی کار می‌کنیم',
+          list: [
+            'استرس، تنهایی و دلتنگی بعد از مهاجرت',
+            'هویت و احساس تعلق میان دو فرهنگ',
+            'تغییر نقش‌ها در رابطه زوجی یا خانواده',
+            'سوگ برای آدم‌ها و جاهایی که پشت سر گذاشته‌اید',
+            'افت شغلی و شروع دوباره',
+          ],
+        },
+        {
+          h: 'چرا زبان و فرهنگ مهم است',
+          p: [
+            'صحبت به زبان مادری، با کسی که بستر فرهنگی شما را می‌فهمد، گفتن احساسات واقعی را آسان‌تر می‌کند. در طول جلسه هم می‌توانید میان فارسی و انگلیسی جابه‌جا شوید.',
+          ],
+        },
+        WAYS_FA,
+      ],
+    },
+  },
+  {
+    slug: 'toronto',
+    kind: 'area',
+    en: {
+      title: 'Psychotherapist in Toronto & North York | Mitra Behboudi',
+      description: 'Registered Psychotherapist (Qualifying) serving Toronto, North York, Richmond Hill and Vaughan. Therapy in English and Persian. Free 15-minute consultation.',
+      h1: 'Psychotherapy in Toronto and North York',
+      nav: 'Toronto & North York',
+      intro: [
+        "I'm Mitra Behboudi, a Registered Psychotherapist (Qualifying) with the College of Registered Psychotherapists of Ontario (CRPO). I work with adults, youth, couples and families in Toronto, North York, Richmond Hill, Vaughan and the wider GTA.",
+        'Most sessions are by secure video, so you do not need to travel. In-person availability is limited.',
+      ],
+      sections: [
+        {
+          h: 'Services',
+          list: [
+            'Individual therapy for anxiety, depression, trauma and life transitions',
+            'Couples and relationship therapy',
+            'Family therapy and support for adolescents',
+            'Art therapy and expressive approaches',
+            'Therapy for newcomers and immigration stress',
+          ],
+        },
+        {
+          h: 'Therapy in English and Persian (Farsi)',
+          p: [
+            "Toronto and North York are home to one of Canada's largest Persian-speaking communities. If you would rather speak in Farsi, or move between Farsi and English, you can.",
+          ],
+        },
+        WAYS_EN,
+      ],
+    },
+    fa: {
+      title: 'روان‌درمانگر و مشاور فارسی‌زبان در تورنتو و نورث یورک',
+      description: 'دنبال روانشناس یا مشاور ایرانی در تورنتو هستید؟ روان‌درمانی به زبان فارسی در تورنتو، نورث یورک، ریچموندهیل و وان. مشاوره رایگان ۱۵ دقیقه‌ای.',
+      h1: 'روان‌درمانی به زبان فارسی در تورنتو و نورث یورک',
+      nav: 'تورنتو و نورث یورک',
+      intro: [
+        'دنبال روانشناس یا مشاور ایرانی و فارسی‌زبان در تورنتو هستید؟ من میترا بهبودی هستم، روان‌درمانگر ثبت‌شده (Qualifying) در کالج روان‌درمانگران ثبت‌شده انتاریو (CRPO). با بزرگسالان، نوجوانان، زوج‌ها و خانواده‌ها در تورنتو، نورث یورک، ریچموندهیل، وان و سراسر تورنتوی بزرگ کار می‌کنم.',
+        'توجه: عنوان «روانشناس» (Psychologist) در انتاریو عنوانی جداگانه و حمایت‌شده است. من روان‌درمانگر هستم و خدمات روان‌درمانی و مشاوره ارائه می‌دهم.',
+        'بیشتر جلسات به‌صورت ویدیویی امن برگزار می‌شود و نیازی به رفت‌وآمد نیست. امکان جلسه حضوری محدود است.',
+      ],
+      sections: [
+        {
+          h: 'خدمات',
+          list: [
+            'درمان فردی برای اضطراب، افسردگی، تروما و گذارهای زندگی',
+            'زوج‌درمانی و مشاوره رابطه',
+            'خانواده‌درمانی و حمایت از نوجوانان',
+            'هنردرمانی و روش‌های بیانگر',
+            'روان‌درمانی برای مهاجران و استرس مهاجرت',
+          ],
+        },
+        {
+          h: 'به زبان مادری خودتان',
+          p: [
+            'تورنتو و نورث یورک خانه یکی از بزرگ‌ترین جوامع فارسی‌زبان کاناداست. اگر راحت‌ترید به فارسی صحبت کنید، یا میان فارسی و انگلیسی جابه‌جا شوید، این امکان وجود دارد.',
+          ],
+        },
+        WAYS_FA,
+      ],
+    },
+  },
+  {
+    slug: 'online-therapy-ontario',
+    kind: 'area',
+    en: {
+      title: 'Online Therapy in Ontario in English or Farsi',
+      description: 'Secure online video therapy anywhere in Ontario, in English or Persian, with Mitra Behboudi, Registered Psychotherapist (Qualifying).',
+      h1: 'Online Therapy Anywhere in Ontario',
+      nav: 'Online in Ontario',
+      intro: [
+        'You can see me by secure video from anywhere in Ontario: Toronto, Ottawa, Hamilton, London, Kitchener-Waterloo or a small town where Persian-speaking therapists are hard to find.',
+        'Online sessions work the same way as in-person ones. Many people find it easier to open up from a space where they already feel comfortable.',
+      ],
+      sections: [
+        {
+          h: 'What you need',
+          list: [
+            'A private, quiet space for the session',
+            'A phone, tablet or computer with a camera',
+            'A stable internet connection',
+          ],
+        },
+        {
+          h: 'Who I work with online',
+          p: [
+            'Adults, youth, couples and families, for anxiety, depression, trauma, relationship concerns, life transitions and immigration stress. Art-based work can also be done online with simple materials.',
+            'Online sessions are for clients who are in Ontario at the time of the session.',
+          ],
+        },
+        WAYS_EN,
+      ],
+    },
+    fa: {
+      title: 'مشاوره و روان‌درمانی آنلاین به زبان فارسی در انتاریو',
+      description: 'روان‌درمانی آنلاین و ویدیویی امن به زبان فارسی برای ساکنان سراسر انتاریو، با میترا بهبودی، روان‌درمانگر ثبت‌شده. مشاوره رایگان ۱۵ دقیقه‌ای.',
+      h1: 'روان‌درمانی آنلاین به زبان فارسی در سراسر انتاریو',
+      nav: 'آنلاین در انتاریو',
+      intro: [
+        'از هر جای انتاریو می‌توانید به‌صورت ویدیویی امن با من جلسه داشته باشید: تورنتو، اتاوا، همیلتون، لندن، کیچنر-واترلو یا شهرهای کوچک‌تری که پیدا کردن درمانگر فارسی‌زبان در آن‌ها سخت است.',
+        'جلسات آنلاین درست مثل جلسات حضوری است. خیلی‌ها در فضایی که از قبل در آن احساس راحتی دارند، راحت‌تر حرف می‌زنند.',
+      ],
+      sections: [
+        {
+          h: 'چه چیزهایی لازم است',
+          list: [
+            'یک فضای خصوصی و آرام برای جلسه',
+            'گوشی، تبلت یا کامپیوتر با دوربین',
+            'اینترنت پایدار',
+          ],
+        },
+        {
+          h: 'با چه کسانی آنلاین کار می‌کنم',
+          p: [
+            'بزرگسالان، نوجوانان، زوج‌ها و خانواده‌ها، برای اضطراب، افسردگی، تروما، مسائل رابطه، گذارهای زندگی و استرس مهاجرت. کار هنری هم با وسایل ساده به‌صورت آنلاین شدنی است.',
+            'جلسات آنلاین برای مراجعانی است که هنگام جلسه در انتاریو هستند.',
+          ],
+        },
+        WAYS_FA,
+      ],
+    },
+  },
+];
+
+export const services = topics.filter((t) => t.kind === 'service');
+export const areas = topics.filter((t) => t.kind === 'area');

@@ -1,0 +1,31 @@
+---
+import { CALENDLY_URL, type Lang } from '../data/site';
+interface Props { lang: Lang; altPath?: string }
+const { lang, altPath } = Astro.props;
+const home = lang === 'fa' ? '/fa' : '/';
+const t = lang === 'fa'
+  ? { about: 'درباره من', services: 'خدمات', faq: 'سوالات متداول', contact: 'تماس', book: 'مشاوره رایگان', switchLabel: 'English', switchTo: altPath ?? '/', menu: 'منو' }
+  : { about: 'About', services: 'Services', faq: 'FAQ', contact: 'Contact', book: 'Book Free Consult', switchLabel: 'فارسی', switchTo: altPath ?? '/fa', menu: 'Toggle navigation' };
+const anchor = (id: string) => `${home === '/' ? '' : home}/#${id}`.replace('/fa/#', '/fa#');
+---
+<nav class="navbar navbar-expand-lg navbar-light fixed-top">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href={home}>
+      <img src="/mb.png" alt="" class="brand-logo" width="52" height="52" />
+      {lang === 'fa' ? 'میترا بهبودی' : 'Mitra Behboudi'}
+    </a>
+    <button class="navbar-toggler" type="button" aria-controls="navMenu" aria-expanded="false" aria-label={t.menu}>
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href={t.switchTo} hreflang={lang === 'fa' ? 'en' : 'fa'} lang={lang === 'fa' ? 'en' : 'fa'}>{t.switchLabel}</a></li>
+        <li class="nav-item"><a class="nav-link" href={anchor('about')}>{t.about}</a></li>
+        <li class="nav-item"><a class="nav-link" href={anchor('services')}>{t.services}</a></li>
+        <li class="nav-item"><a class="nav-link" href={anchor('faq')}>{t.faq}</a></li>
+        <li class="nav-item"><a class="nav-link" href={anchor('contact')}>{t.contact}</a></li>
+        <li class="nav-item ms-lg-2"><a href={CALENDLY_URL} data-book target="_blank" rel="noopener" class="btn btn-primary btn-sm">{t.book}</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>

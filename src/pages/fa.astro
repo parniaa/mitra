@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import Home from '../components/Home.astro';
+import { faqFa } from '../data/faq';
+const faqSchema = {
+  '@type': 'FAQPage',
+  inLanguage: 'fa',
+  mainEntity: faqFa.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<Base
+  lang="fa"
+  path="/fa"
+  altPath="/"
+  title="روان‌درمانگر و مشاور فارسی‌زبان در تورنتو | میترا بهبودی"
+  description="روان‌درمانی و هنردرمانی به زبان فارسی در تورنتو و نورث یورک برای اضطراب، تروما، زوج‌ها و مهاجران. جلسات آنلاین در سراسر انتاریو. مشاوره رایگان."
+  schema={[faqSchema]}
+>
+  <Home lang="fa" />
+</Base>
