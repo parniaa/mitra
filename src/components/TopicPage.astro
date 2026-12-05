@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { CALENDLY_URL, SITE_URL, type Lang } from '../data/site';
 import { topics, type Topic } from '../data/topics';
+import { articlesIn } from '../lib/articles';
 
 interface Props { topic: Topic; lang: Lang }
 const { topic, lang } = Astro.props;
@@ -12,6 +13,7 @@ const altPath = fa ? `/${topic.slug}` : `/fa/${topic.slug}`;
 const home = fa ? '/fa' : '/';
 const homeName = fa ? 'خانه' : 'Home';
 const others = topics.filter((t) => t.slug !== topic.slug);
+const relatedArticles = fa ? (await articlesIn('fa')).filter((a) => a.data.related.includes(topic.slug)) : [];
 
 const schema = [
   {
@@ -54,6 +56,12 @@ const schema = [
       <p>{fa ? 'یک زمان کوتاه رزرو کنید تا درباره آنچه دنبالش هستید صحبت کنیم و ببینیم همکاری ما مناسب شما هست یا نه.' : 'Book a short call to talk about what you are looking for and see whether working together feels right.'}</p>
       <a href={CALENDLY_URL} data-book target="_blank" rel="noopener" class="btn btn-primary">{fa ? 'رزرو مشاوره رایگان' : 'Book a Free Consultation'}</a>
     </div>
+    {relatedArticles.length > 0 && (
+      <section>
+        <h2>مقاله‌های مرتبط</h2>
+        <ul class="related">{relatedArticles.map((a) => <li><a href={`/fa/articles/${a.slug}`}>{a.data.title}</a></li>)}</ul>
+      </section>
+    )}
     <section>
       <h2>{fa ? 'صفحه‌های مرتبط' : 'Related pages'}</h2>
       <ul class="related">
