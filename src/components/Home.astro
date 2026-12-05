@@ -1,0 +1,191 @@
+---
+import { CALENDLY_URL, EMAIL, PHONE, PHONE_DISPLAY, TITLE_EN, TITLE_FA, type Lang } from '../data/site';
+import { services } from '../data/topics';
+import { faqEn, faqFa } from '../data/faq';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const fa = lang === 'fa';
+const prefix = fa ? '/fa/' : '/';
+
+const icons = [
+  '<circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.5"/><path d="M4 20c0-4.418 3.582-8 8-8s8 3.582 8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
+  '<path d="M12 22V14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M12 17c0 0-5-2-5-7 3.5 0 5 3 5 7z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 13c0 0 5-2 5-7-3.5 0-5 3-5 7z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>',
+  '<path d="M12 2l2.5 5.5 6 .5-4.5 4 1.5 6-5.5-3-5.5 3 1.5-6L3.5 8l6-.5L12 2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>',
+  '<path d="M12 21l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>',
+  '<path d="M12 12c-1.5-2-3.5-3.5-5.5-3.5C3.739 8.5 1.5 10.739 1.5 13.5S3.739 18.5 6.5 18.5c2 0 4-1.5 5.5-3.5 1.5 2 3.5 3.5 5.5 3.5C20.261 18.5 22.5 16.261 22.5 13.5S20.261 8.5 17.5 8.5c-2 0-4 1.5-5.5 3.5z" stroke="currentColor" stroke-width="1.5"/>',
+  '<circle cx="12" cy="6.5" r="2.5" stroke="currentColor" stroke-width="1.5"/><circle cx="6.5" cy="9.5" r="2" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="9.5" r="2" stroke="currentColor" stroke-width="1.5"/><path d="M9.5 20c0-2.485 1.119-4.5 2.5-4.5s2.5 2.015 2.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
+];
+
+const t = fa ? {
+  kicker: `${TITLE_FA} · فارسی و انگلیسی`,
+  h1: 'روان‌درمانی و هنردرمانی به زبان فارسی در تورنتو و انتاریو',
+  sub: 'در پرتو آگاهی و مهربانی، خود آغاز به بهبودی می‌کند',
+  cta: 'رزرو مشاوره رایگان ۱۵ دقیقه‌ای',
+  about: 'درباره من',
+  aboutP: [
+    'من روان‌درمانگر ثبت‌شده (Qualifying) در کالج روان‌درمانگران ثبت‌شده انتاریو (CRPO) و هنردرمانگر آموزش‌دیده از طریق انجمن هنردرمانی کانادا (CATA) هستم. به بزرگسالان، نوجوانان و خانواده‌هایی که با اضطراب، افسردگی، تروما، پرسش‌های هویتی و گذارهای زندگی روبه‌رو هستند، روان‌درمانی آگاه به تروما و متناسب با فرهنگ ارائه می‌دهم.',
+    'رویکرد من مشارکتی، دلسوزانه و مراجع‌محور است. تلاش می‌کنم فضایی امن، محترمانه و بدون قضاوت بسازم تا بتوانید تجربه‌هایتان را بررسی کنید، احساسات را پردازش کنید و به سوی رشد و بهبودی معنادار حرکت کنید.',
+    'هر جا مناسب باشد، از فرایندهای خلاق و بیانگر کمک می‌گیرم تا به احساسات و بینش‌هایی برسیم که بیانشان فقط با کلمات سخت است.',
+    'روان‌درمانی را به زبان فارسی و انگلیسی ارائه می‌دهم و به مراقبتی متعهدم که داستان و تجربه زیسته هر فرد را ارج می‌نهد.',
+  ],
+  photoAlt: 'میترا بهبودی، روان‌درمانگر',
+  expertise: 'تخصص',
+  expertiseCards: [
+    { title: 'رویکرد من', text: 'روان‌درمانی مشارکتی، آگاه به تروما و متناسب با فرهنگ، بر پایه نگاهی مراجع‌محور و مبتنی بر نقاط قوت. در کارم از CBT، DBT، IFS، ACT، تمرین‌های ذهن‌آگاهی و هنردرمانی استفاده می‌کنم تا آگاهی هیجانی، تنظیم احساسات و رشد معنادار را در فضایی امن و مهربان تقویت کنیم.' },
+    { title: 'تجربه من', text: 'بیش از شش سال تجربه در محیط‌های سلامت روان و توانبخشی دارم؛ از جمله حمایت از افرادی که با آسیب مغزی اکتسابی زندگی می‌کنند و همراهی با پناهندگان و تازه‌واردان در گذارهای پیچیده زندگی. با بزرگسالان، نوجوانان و خانواده‌ها در زمینه اضطراب، افسردگی، تروما، سوگ، مسائل هویتی و چالش‌های رابطه کار می‌کنم.' },
+    { title: 'باور من', text: 'باور دارم بهبودی با آگاهی آغاز می‌شود؛ نوری که آنچه همیشه در ما بوده را آشکار می‌کند. آنچه در جهان به دنبالش می‌گردیم اغلب از پیش در درون ما هست و منتظر است با مهربانی دیده شود. با تأمل آگاهانه و درکی ملایم، توان، خرد و تاب‌آوری‌ای را که هرگز به‌راستی از دست نرفته بود، دوباره پیدا می‌کنیم.' },
+  ],
+  servicesH: 'خدمات',
+  servicesIntro: 'درمان فردی، زوج‌درمانی، خانواده‌درمانی و درمان نوجوانان؛ حضوری (محدود) یا آنلاین در سراسر انتاریو.',
+  more: 'بیشتر بخوانید',
+  issuesH: 'موضوعاتی که در آن‌ها کمک می‌کنم',
+  issues: ['اضطراب', 'افسردگی', 'مشکلات رابطه', 'سوگ و فقدان', 'عزت نفس', 'فرزندپروری', 'چالش‌های شغلی', 'خیانت', 'مشکلات خانوادگی', 'چالش‌های نوجوانی'],
+  faqH: 'سوالات متداول',
+  faqs: faqFa,
+  contactH: 'تماس',
+  ready: 'آماده‌اید شروع کنید؟',
+  readyP: 'یک مشاوره رایگان رزرو کنید یا سوالاتتان را بپرسید.',
+  email: 'ایمیل', phone: 'تلفن', bookNow: 'هم‌اکنون رزرو کنید',
+} : {
+  kicker: `${TITLE_EN} · English & Persian (Farsi)`,
+  h1: 'Psychotherapy & Art Therapy in Toronto for Anxiety, Trauma and Life Transitions',
+  sub: 'In the light of awareness and compassion, the self begins to heal',
+  cta: 'Book a Free 15-Minute Consultation',
+  about: 'About Me',
+  aboutP: [
+    'I am a Registered Psychotherapist (Qualifying) with the College of Registered Psychotherapists of Ontario (CRPO) and an Art Therapist trained through the Canadian Art Therapy Association (CATA). I provide culturally sensitive, trauma-informed psychotherapy to adults, youth, and families navigating anxiety, depression, trauma, identity concerns, and life transitions.',
+    'My approach is collaborative, compassionate, and client-centered. I strive to create a safe, respectful, and non-judgmental space where you can explore your experiences, process emotions, and move toward meaningful growth and healing.',
+    'When appropriate, I integrate creative and expressive processes to support clients in accessing emotions and insights that may be difficult to express through words alone.',
+    "I offer therapy in English and Persian and am committed to culturally attuned care that honours each individual's story and lived experience.",
+  ],
+  photoAlt: 'Mitra Behboudi, psychotherapist in Toronto',
+  expertise: 'Expertise',
+  expertiseCards: [
+    { title: 'My Approach', text: 'I offer collaborative, trauma-informed, and culturally sensitive psychotherapy grounded in a client-centered and strengths-based framework. My work integrates CBT, DBT, IFS, ACT, mindfulness-based practices, and Art Therapy to support emotional awareness, regulation, and meaningful growth within a compassionate and safe therapeutic space.' },
+    { title: 'My Experience', text: 'With over six years of experience in mental health and rehabilitation settings, I have supported individuals living with acquired brain injuries, as well as refugees and newcomers navigating complex life transitions. I work with adults, youth, and families facing anxiety, depression, trauma, grief, identity concerns, and relationship challenges.' },
+    { title: 'My Belief', text: 'I believe healing begins with awareness, the light that reveals what has always lived within us. What we search for in the world is often already present inside, waiting to be seen with compassion. Through mindful reflection and gentle understanding, we rediscover the strength, wisdom, and resilience that were never truly lost.' },
+  ],
+  servicesH: 'Services',
+  servicesIntro: 'Individual, couples, family and adolescent therapy, by secure video across Ontario, with limited in-person availability in Toronto.',
+  more: 'Learn more',
+  issuesH: 'Issues I Help With',
+  issues: ['Anxiety', 'Depression', 'Relationship Issues', 'Grief and Loss', 'Self-Esteem', 'Parenting', 'Career Challenges', 'Infidelity', 'Family Issues', 'Teen Challenges'],
+  faqH: 'Frequently Asked Questions',
+  faqs: faqEn,
+  contactH: 'Contact',
+  ready: 'Ready to start your journey?',
+  readyP: 'Book a free consultation or reach out with your questions.',
+  email: 'Email', phone: 'Phone', bookNow: 'Book Now',
+};
+---
+<section class="hero">
+  <div class="hero-inner">
+    <p class="hero-kicker">{t.kicker}</p>
+    <h1 class="hero-title">{t.h1}</h1>
+    <p class="hero-subtitle">{t.sub}</p>
+    <a href={CALENDLY_URL} data-book target="_blank" rel="noopener" class="btn btn-primary btn-lg hero-btn">{t.cta}</a>
+  </div>
+</section>
+
+<div id="about" class="section-heading-wrap">
+  <span class="section-heading-badge" aria-hidden="true"></span>
+  <h2 class="section-heading">{t.about}</h2>
+  <div class="section-heading-line" aria-hidden="true"></div>
+</div>
+<section class="container section">
+  <div class="row align-items-center">
+    <div class="col-md-7">
+      {t.aboutP.map((p) => <p class="about-p">{p}</p>)}
+    </div>
+    <div class="col-md-5 text-center mt-4 mt-md-0">
+      <img src="/mitra-behboudi.jpg" alt={t.photoAlt} class="about-image" width="502" height="584" loading="lazy" />
+    </div>
+  </div>
+</section>
+
+<div id="expertise" class="section-heading-wrap">
+  <span class="section-heading-badge" aria-hidden="true"></span>
+  <h2 class="section-heading">{t.expertise}</h2>
+  <div class="section-heading-line" aria-hidden="true"></div>
+</div>
+<section class="container section">
+  <div class="expertise-grid">
+    {t.expertiseCards.map((c, i) => (
+      <div class="expertise-card">
+        <div class="expertise-num" aria-hidden="true">{i + 1}</div>
+        <h3 class="expertise-title">{c.title}</h3>
+        <p>{c.text}</p>
+      </div>
+    ))}
+  </div>
+</section>
+
+<div id="services" class="section-heading-wrap">
+  <span class="section-heading-badge" aria-hidden="true"></span>
+  <h2 class="section-heading">{t.servicesH}</h2>
+  <div class="section-heading-line" aria-hidden="true"></div>
+</div>
+<section class="container section">
+  <p class="text-center mb-4">{t.servicesIntro}</p>
+  <div class="services-grid">
+    {services.map((s, i) => {
+      const c = fa ? s.fa : s.en;
+      return (
+        <a class="service-card" href={`${prefix}${s.slug}`}>
+          <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" set:html={icons[i % icons.length]} /></span>
+          <h3>{c.h1}</h3>
+          <p>{c.intro[0].split(/(?<=[.؟!])\s/)[0]}</p>
+          <span class="more">{t.more} {fa ? '←' : '→'}</span>
+        </a>
+      );
+    })}
+  </div>
+</section>
+
+<div id="issues" class="section-heading-wrap">
+  <span class="section-heading-badge" aria-hidden="true"></span>
+  <h2 class="section-heading">{t.issuesH}</h2>
+  <div class="section-heading-line" aria-hidden="true"></div>
+</div>
+<section class="container section">
+  <ul class="issues-grid">
+    {t.issues.map((i) => <li class="issue-tile">{i}</li>)}
+  </ul>
+</section>
+
+<div id="faq" class="section-heading-wrap">
+  <span class="section-heading-badge" aria-hidden="true"></span>
+  <h2 class="section-heading">{t.faqH}</h2>
+  <div class="section-heading-line" aria-hidden="true"></div>
+</div>
+<section class="container section faq">
+  {t.faqs.map((f, i) => (
+    <details open={i === 0}>
+      <summary><h3>{f.q}</h3></summary>
+      <p class="answer">{f.a}</p>
+    </details>
+  ))}
+</section>
+
+<div id="contact" class="section-heading-wrap">
+  <span class="section-heading-badge" aria-hidden="true"></span>
+  <h2 class="section-heading">{t.contactH}</h2>
+  <div class="section-heading-line" aria-hidden="true"></div>
+</div>
+<section class="container contact-section">
+  <div class="row align-items-center">
+    <div class="col-md-7 mb-4 mb-md-0">
+      <h3 style="color:var(--color-primary-strong);font-weight:700;margin-bottom:0.9rem">{t.ready}</h3>
+      <p style="color:var(--color-text-muted);margin-bottom:1.5rem;line-height:1.7">{t.readyP}</p>
+      <ul class="list-unstyled" style="margin-bottom:1.6rem">
+        <li style="margin-bottom:0.5rem"><strong>{t.email}:</strong> <a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+        <li><strong>{t.phone}:</strong> <a href={`tel:${PHONE}`} dir="ltr">{PHONE_DISPLAY}</a></li>
+      </ul>
+      <a href={CALENDLY_URL} data-book target="_blank" rel="noopener" class="btn btn-primary">{t.bookNow}</a>
+    </div>
+    <div class="col-md-5 text-center">
+      <img src="/mb.png" alt="" width="180" height="180" style="max-width:180px;height:auto" loading="lazy" />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Home from '../components/Home.astro';
+import { faqEn } from '../data/faq';
+const faqSchema = {
+  '@type': 'FAQPage',
+  mainEntity: faqEn.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<Base
+  lang="en"
+  path="/"
+  altPath="/fa"
+  title="Psychotherapist in Toronto & North York | English & Farsi | Mitra Behboudi"
+  description="Mitra Behboudi, Registered Psychotherapist (Qualifying) in Toronto. Therapy and art therapy for anxiety, trauma, couples and newcomers, in English or Persian."
+  schema={[faqSchema]}
+>
+  <Home lang="en" />
+</Base>

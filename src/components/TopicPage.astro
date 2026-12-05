@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import { CALENDLY_URL, SITE_URL, type Lang } from '../data/site';
+import { topics, type Topic } from '../data/topics';
+
+interface Props { topic: Topic; lang: Lang }
+const { topic, lang } = Astro.props;
+const fa = lang === 'fa';
+const c = fa ? topic.fa : topic.en;
+const path = fa ? `/fa/${topic.slug}` : `/${topic.slug}`;
+const altPath = fa ? `/${topic.slug}` : `/fa/${topic.slug}`;
+const home = fa ? '/fa' : '/';
+const homeName = fa ? 'خانه' : 'Home';
+const others = topics.filter((t) => t.slug !== topic.slug);
+
+const schema = [
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: homeName, item: `${SITE_URL}${home}` },
+      { '@type': 'ListItem', position: 2, name: c.h1, item: `${SITE_URL}${path}` },
+    ],
+  },
+  ...(topic.kind === 'service'
+    ? [{
+        '@type': 'Service',
+        name: c.h1,
+        description: c.description,
+        url: `${SITE_URL}${path}`,
+        inLanguage: lang,
+        provider: { '@id': `${SITE_URL}/#practice` },
+        areaServed: { '@type': 'State', name: 'Ontario' },
+        availableChannel: { '@type': 'ServiceChannel', serviceUrl: CALENDLY_URL },
+      }]
+    : []),
+];
+---
+<Base lang={lang} path={path} altPath={altPath} title={c.title} description={c.description} schema={schema}>
+  <article class="container topic">
+    <nav class="crumbs" aria-label={fa ? 'مسیر' : 'Breadcrumb'}>
+      <a href={home}>{homeName}</a> / <span>{c.nav}</span>
+    </nav>
+    <h1>{c.h1}</h1>
+    {c.intro.map((p, i) => <p class={i === 0 ? 'lead-p' : ''}>{p}</p>)}
+    {c.sections.map((s) => (
+      <section>
+        <h2>{s.h}</h2>
+        {s.p?.map((p) => <p>{p}</p>)}
+        {s.list && <ul>{s.list.map((li) => <li>{li}</li>)}</ul>}
+      </section>
+    ))}
+    <div class="contact-section cta-box">
+      <h2 style="margin-top:0">{fa ? 'گفت‌وگوی رایگان ۱۵ دقیقه‌ای' : 'Free 15-minute consultation'}</h2>
+      <p>{fa ? 'یک زمان کوتاه رزرو کنید تا درباره آنچه دنبالش هستید صحبت کنیم و ببینیم همکاری ما مناسب شما هست یا نه.' : 'Book a short call to talk about what you are looking for and see whether working together feels right.'}</p>
+      <a href={CALENDLY_URL} data-book target="_blank" rel="noopener" class="btn btn-primary">{fa ? 'رزرو مشاوره رایگان' : 'Book a Free Consultation'}</a>
+    </div>
+    <section>
+      <h2>{fa ? 'صفحه‌های مرتبط' : 'Related pages'}</h2>
+      <ul class="related">
+        {others.map((o) => <li><a href={`${fa ? '/fa/' : '/'}${o.slug}`}>{fa ? o.fa.nav : o.en.nav}</a></li>)}
+      </ul>
+    </section>
+  </article>
+</Base>
