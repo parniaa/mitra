@@ -16,7 +16,7 @@ export type Topic = { slug: string; kind: 'service' | 'area'; en: TopicCopy; fa:
 const WAYS_EN: Section = {
   h: 'How sessions work',
   list: [
-    'A free 15-minute phone or video consultation to see if we are a good fit.',
+    'Book a free consultation or get in touch with any questions.',
     'Sessions by secure video anywhere in Ontario. In-person availability is limited.',
     'Therapy in English or Persian (Farsi), whichever feels more natural to you.',
     'Many extended health plans cover services from a Registered Psychotherapist (Qualifying). Please check your own plan.',
@@ -26,7 +26,7 @@ const WAYS_EN: Section = {
 const WAYS_FA: Section = {
   h: 'جلسات چگونه برگزار می‌شوند',
   list: [
-    'یک گفت‌وگوی رایگان ۱۵ دقیقه‌ای تلفنی یا ویدیویی، تا ببینیم همکاری ما مناسب شما هست یا نه.',
+    'برای شروع، یک مشاوره رایگان رزرو کنید یا پرسش‌هایتان را مطرح کنید.',
     'جلسات ویدیویی امن برای ساکنان سراسر انتاریو. امکان جلسه حضوری محدود است.',
     'درمان به زبان فارسی یا انگلیسی، هر کدام که برایتان راحت‌تر است.',
     'بسیاری از بیمه‌های تکمیلی (extended health) هزینه روان‌درمانگر ثبت‌شده (Qualifying) را پوشش می‌دهند. لطفاً پوشش بیمه خود را بررسی کنید.',
@@ -419,12 +419,12 @@ export const topics: Topic[] = [
     kind: 'area',
     en: {
       title: 'Psychotherapist in Toronto & North York | Mitra Behboudi',
-      description: 'Registered Psychotherapist (Qualifying) serving Toronto, North York, Richmond Hill and Vaughan. Therapy in English and Persian. Free 15-minute consultation.',
+      description: 'Registered Psychotherapist (Qualifying) serving Toronto, North York, Richmond Hill and Vaughan. Therapy in English and Persian.',
       h1: 'Psychotherapy in Toronto and North York',
       nav: 'Toronto & North York',
       intro: [
-        "I'm Mitra Behboudi, a Registered Psychotherapist (Qualifying) with the College of Registered Psychotherapists of Ontario (CRPO). I work with adults, youth, couples and families in Toronto, North York, Richmond Hill, Vaughan and the wider GTA.",
-        'Most sessions are by secure video, so you do not need to travel. In-person availability is limited.',
+        'I’m Mitra Behboudi, a Registered Psychotherapist (Qualifying) based in North York. I work with adults, teens, couples and families. You can speak Persian (Farsi) for the entire session, speak English, or switch between the two.',
+        'Most sessions are by secure video across Ontario. Contact me to confirm the location and availability of limited in-person sessions in Toronto. In a free consultation we can discuss what brings you to therapy, how I work, and whether we’re a good fit.',
       ],
       sections: [
         {
@@ -443,18 +443,24 @@ export const topics: Topic[] = [
             "Toronto and North York are home to one of Canada's largest Persian-speaking communities. If you would rather speak in Farsi, or move between Farsi and English, you can.",
           ],
         },
+        {
+          h: 'Session format, fees and insurance',
+          p: [
+            'Most appointments are by secure video. Contact me before booking to confirm in-person availability, the session fee, and whether you can receive an insurance receipt. Ask your insurer whether your plan covers a Registered Psychotherapist (Qualifying).',
+          ],
+        },
         WAYS_EN,
       ],
     },
     fa: {
       title: 'روان‌درمانگر و مشاور فارسی‌زبان در تورنتو و نورث یورک',
-      description: 'دنبال روانشناس یا مشاور ایرانی در تورنتو هستید؟ روان‌درمانی به زبان فارسی در تورنتو، نورث یورک، ریچموندهیل و وان. مشاوره رایگان ۱۵ دقیقه‌ای.',
+      description: 'دنبال روانشناس یا مشاور ایرانی در تورنتو هستید؟ روان‌درمانی به زبان فارسی در تورنتو، نورث یورک، ریچموندهیل و وان.',
       h1: 'روان‌درمانی به زبان فارسی در تورنتو و نورث یورک',
       nav: 'تورنتو و نورث یورک',
       intro: [
-        'دنبال روانشناس یا مشاور ایرانی و فارسی‌زبان در تورنتو هستید؟ من میترا بهبودی هستم، روان‌درمانگر ثبت‌شده (Qualifying) در کالج روان‌درمانگران ثبت‌شده انتاریو (CRPO). با بزرگسالان، نوجوانان، زوج‌ها و خانواده‌ها در تورنتو، نورث یورک، ریچموندهیل، وان و سراسر تورنتوی بزرگ کار می‌کنم.',
+        'من میترا بهبودی هستم، روان‌درمانگر ثبت‌شده (Qualifying) در نورث یورک. با بزرگسالان، نوجوانان، زوج‌ها و خانواده‌ها کار می‌کنم. می‌توانید تمام جلسه را به فارسی یا انگلیسی صحبت کنید، یا بین دو زبان جابه‌جا شوید.',
+        'بیشتر جلسات در سراسر انتاریو به‌صورت ویدیویی امن برگزار می‌شوند. برای اطلاع از مکان و زمان جلسات حضوری محدود در تورنتو تماس بگیرید. در مشاوره رایگان می‌توانیم درباره دلیل مراجعه و شیوه کارم صحبت کنیم و ببینیم آیا همکاری ما برایتان مناسب است.',
         'توجه: عنوان «روانشناس» (Psychologist) در انتاریو عنوانی جداگانه و حمایت‌شده است. من روان‌درمانگر هستم و خدمات روان‌درمانی و مشاوره ارائه می‌دهم.',
-        'بیشتر جلسات به‌صورت ویدیویی امن برگزار می‌شود و نیازی به رفت‌وآمد نیست. امکان جلسه حضوری محدود است.',
       ],
       sections: [
         {
@@ -473,6 +479,12 @@ export const topics: Topic[] = [
             'تورنتو و نورث یورک خانه یکی از بزرگ‌ترین جوامع فارسی‌زبان کاناداست. اگر راحت‌ترید به فارسی صحبت کنید، یا میان فارسی و انگلیسی جابه‌جا شوید، این امکان وجود دارد.',
           ],
         },
+        {
+          h: 'شیوه برگزاری، هزینه و بیمه',
+          p: [
+            'بیشتر جلسات به‌صورت ویدیویی امن برگزار می‌شوند. پیش از رزرو، درباره امکان جلسه حضوری، هزینه و صدور رسید بیمه تماس بگیرید. از شرکت بیمه بپرسید آیا طرح شما هزینه خدمات روان‌درمانگر ثبت‌شده در رده Qualifying را پوشش می‌دهد.',
+          ],
+        },
         WAYS_FA,
       ],
     },
@@ -486,8 +498,8 @@ export const topics: Topic[] = [
       h1: 'Online Therapy Anywhere in Ontario',
       nav: 'Online in Ontario',
       intro: [
-        'You can see me by secure video from anywhere in Ontario: Toronto, Ottawa, Hamilton, London, Kitchener-Waterloo or a small town where Persian-speaking therapists are hard to find.',
-        'Online sessions work the same way as in-person ones. Many people find it easier to open up from a space where they already feel comfortable.',
+        'I offer secure video therapy to adults, teens, couples and families across Ontario. You can speak Persian (Farsi) for the entire session, speak English, or switch between the two.',
+        'In a free consultation we can talk about what you’re looking for, how online sessions work, and whether my approach fits your needs.',
       ],
       sections: [
         {
@@ -505,17 +517,23 @@ export const topics: Topic[] = [
             'Online sessions are for clients who are in Ontario at the time of the session.',
           ],
         },
+        {
+          h: 'Before booking an online session',
+          p: [
+            'You can attend in English, Persian or both. Contact me to confirm the session length, fee and receipt details. If you plan to use extended health insurance, check your coverage with your insurer first.',
+          ],
+        },
         WAYS_EN,
       ],
     },
     fa: {
       title: 'مشاوره و روان‌درمانی آنلاین به زبان فارسی در انتاریو',
-      description: 'روان‌درمانی آنلاین و ویدیویی امن به زبان فارسی برای ساکنان سراسر انتاریو، با میترا بهبودی، روان‌درمانگر ثبت‌شده. مشاوره رایگان ۱۵ دقیقه‌ای.',
+      description: 'روان‌درمانی آنلاین و ویدیویی امن به زبان فارسی برای ساکنان سراسر انتاریو، با میترا بهبودی، روان‌درمانگر ثبت‌شده.',
       h1: 'روان‌درمانی آنلاین به زبان فارسی در سراسر انتاریو',
       nav: 'آنلاین در انتاریو',
       intro: [
-        'از هر جای انتاریو می‌توانید به‌صورت ویدیویی امن با من جلسه داشته باشید: تورنتو، اتاوا، همیلتون، لندن، کیچنر-واترلو یا شهرهای کوچک‌تری که پیدا کردن درمانگر فارسی‌زبان در آن‌ها سخت است.',
-        'جلسات آنلاین درست مثل جلسات حضوری است. خیلی‌ها در فضایی که از قبل در آن احساس راحتی دارند، راحت‌تر حرف می‌زنند.',
+        'برای بزرگسالان، نوجوانان، زوج‌ها و خانواده‌ها در سراسر انتاریو جلسات ویدیویی امن برگزار می‌کنم. می‌توانید تمام جلسه را به فارسی یا انگلیسی صحبت کنید، یا بین دو زبان جابه‌جا شوید.',
+        'در مشاوره رایگان می‌توانیم درباره نیازهایتان، شیوه برگزاری جلسات آنلاین و تناسب رویکرد درمانی‌ام با آنچه می‌خواهید صحبت کنیم.',
       ],
       sections: [
         {
@@ -531,6 +549,12 @@ export const topics: Topic[] = [
           p: [
             'بزرگسالان، نوجوانان، زوج‌ها و خانواده‌ها، برای اضطراب، افسردگی، تروما، مسائل رابطه، گذارهای زندگی و استرس مهاجرت. کار هنری هم با وسایل ساده به‌صورت آنلاین شدنی است.',
             'جلسات آنلاین برای مراجعانی است که هنگام جلسه در انتاریو هستند.',
+          ],
+        },
+        {
+          h: 'پیش از رزرو جلسه آنلاین',
+          p: [
+            'می‌توانید جلسه را به فارسی، انگلیسی یا ترکیبی از هر دو زبان برگزار کنید. برای آگاهی از مدت و هزینه جلسه و جزئیات رسید تماس بگیرید. اگر از بیمه تکمیلی استفاده می‌کنید، پیش از رزرو پوشش طرح خود را بررسی کنید.',
           ],
         },
         WAYS_FA,

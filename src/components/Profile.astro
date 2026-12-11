@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import { CALENDLY_URL, CONSULTATION, CRPO_PROFILE, PRACTICE_POSTAL_CODE, PROFILE_PATHS, SITE_URL, TITLE_EN, TITLE_FA, type Lang } from '../data/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const fa = lang === 'fa';
+const path = PROFILE_PATHS[lang];
+const altPath = PROFILE_PATHS[fa ? 'en' : 'fa'];
+const profile = fa ? {
+  name: 'میترا بهبودی',
+  title: 'میترا بهبودی | روان‌درمانگر فارسی‌زبان در انتاریو',
+  description: 'با میترا بهبودی، روان‌درمانگر ثبت‌شده (Qualifying)، آشنا شوید. روان‌درمانی به فارسی و انگلیسی، آنلاین در سراسر انتاریو.',
+  credential: TITLE_FA,
+  introduction: 'من میترا بهبودی هستم. با بزرگسالان، نوجوانان، زوج‌ها و خانواده‌ها کار می‌کنم و جلسات را به فارسی، انگلیسی یا ترکیبی از هر دو زبان برگزار می‌کنم.',
+  approach: 'رویکرد من مشارکتی، آگاه به تروما و متناسب با فرهنگ است. در صورت تناسب با نیاز مراجع، از روش‌های بیانگر و هنردرمانی هم استفاده می‌کنم.',
+  registerLabel: 'بررسی ثبت‌نام در فهرست عمومی CRPO',
+  format: 'جلسات عمدتاً به‌صورت ویدیویی در سراسر انتاریو برگزار می‌شوند. برای اطلاع از امکان جلسه حضوری در تورنتو تماس بگیرید.',
+  onlineLabel: 'روان‌درمانی آنلاین در انتاریو',
+} : {
+  name: 'Mitra Behboudi',
+  title: 'Mitra Behboudi | Farsi-Speaking Psychotherapist in Ontario',
+  description: 'Meet Mitra Behboudi, Registered Psychotherapist (Qualifying), offering psychotherapy in English and Persian by secure video across Ontario.',
+  credential: TITLE_EN,
+  introduction: 'I’m Mitra Behboudi. I work with adults, teens, couples and families. Sessions can be in English, Persian (Farsi), or a mix of both.',
+  approach: 'My approach is collaborative, trauma-informed and culturally responsive. I also use expressive and art-based approaches when they suit the client’s needs.',
+  registerLabel: 'Check registration in the CRPO Public Register',
+  format: 'Most sessions are by secure video across Ontario. Contact me to ask about in-person availability in Toronto.',
+  onlineLabel: 'Online therapy across Ontario',
+};
+const schema = [{
+  '@type': 'ProfilePage',
+  '@id': `${SITE_URL}${path}#profile`,
+  url: `${SITE_URL}${path}`,
+  name: profile.title,
+  description: profile.description,
+  inLanguage: lang,
+  mainEntity: { '@id': `${SITE_URL}/#mitra` },
+}];
+---
+<Base lang={lang} path={path} altPath={altPath} title={profile.title} description={profile.description} schema={schema}>
+  <article class="container topic">
+    <h1>{profile.name}</h1>
+    <div class="row align-items-start">
+      <div class="col-md-8">
+        <p class="lead-p">{profile.credential}</p>
+        <p>{profile.introduction}</p>
+        <p>{profile.approach}</p>
+        <p><a href={CRPO_PROFILE}>{profile.registerLabel}</a></p>
+        <p>{fa ? 'نورث یورک، انتاریو' : 'North York, ON'} <bdi dir="ltr">{PRACTICE_POSTAL_CODE}</bdi></p>
+        <p>{profile.format} <a href={fa ? '/fa/online-therapy-ontario' : '/online-therapy-ontario'}>{profile.onlineLabel}</a>.</p>
+        <a href={CALENDLY_URL} data-book target="_blank" rel="noopener" class="btn btn-primary">{CONSULTATION[lang].book}</a>
+      </div>
+      <div class="col-md-4 mt-4 mt-md-0">
+        <img src="/mitra-behboudi.jpg" alt={profile.name} class="about-image" width="502" height="584" />
+      </div>
+    </div>
+  </article>
+</Base>

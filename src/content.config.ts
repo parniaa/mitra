@@ -2,7 +2,7 @@ import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
 // One Markdown file per article: src/content/articles/<lang>/<slug>.md.
-// The file name becomes the URL: /fa/articles/<slug>.
+// Use the same file name for translations to link them as language alternates.
 const articles = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/articles' }),
   schema: z.object({

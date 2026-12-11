@@ -1,0 +1,59 @@
+---
+import { YOUTUBE, type Lang } from '../data/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const fa = lang === 'fa';
+const videos = [
+  {
+    id: 'sOCIJg8_Qvw',
+    en: {
+      title: 'Six Often-Overlooked Signs of Depression',
+      summary: 'Mitra discusses how depression can show up as irritability, loss of interest, changes in appetite, or physical symptoms. She also talks about when to seek professional support.',
+    },
+    fa: {
+      title: '۶ نشانه پنهان افسردگی که شاید نشناسی',
+      summary: 'میترا درباره نشانه‌های کمتر شناخته‌شده افسردگی، از جمله تحریک‌پذیری، از دست دادن علاقه، تغییر اشتها و علائم جسمی صحبت می‌کند و توضیح می‌دهد چه زمانی بهتر است از متخصص کمک بگیریم.',
+    },
+  },
+  {
+    id: 'hJCghtZVHPI',
+    en: {
+      title: 'Ten Seemingly Positive Traits That May Reflect Anxiety or Fear',
+      summary: 'Mitra explores when habits like always helping others, avoiding disagreements, or planning everything may be driven by worry or fear of judgment.',
+    },
+    fa: {
+      title: '۱۰ ویژگی به‌ظاهر مثبت که ممکن است نشانه اضطراب یا ترس باشند',
+      summary: 'میترا نمونه‌هایی مثل اولویت دادن همیشگی به دیگران، دوری از بحث و نیاز به برنامه‌ریزی دقیق را بررسی می‌کند و درباره تفاوت انتخاب آگاهانه با رفتاری که از ترس یا نگرانی می‌آید صحبت می‌کند.',
+    },
+  },
+];
+---
+<div id="videos" class="section-heading-wrap">
+  <span class="section-heading-badge" aria-hidden="true"></span>
+  <h2 class="section-heading">{fa ? 'ویدیوهای میترا در یوتیوب' : 'Mitra’s YouTube Videos'}</h2>
+  <div class="section-heading-line" aria-hidden="true"></div>
+</div>
+<section class="container section" aria-labelledby="videos">
+  <p>{fa ? 'ویدیوهای آموزشی به زبان فارسی درباره سلامت روان، اضطراب و افسردگی.' : 'Educational videos in Persian about mental health, anxiety, and depression.'}</p>
+  <div class="row g-4">
+    {videos.map(({ id, [lang]: video }) => (
+      <article class="col-md-6">
+        <div class="ratio ratio-16x9">
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${id}`}
+            title={video.title}
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="encrypted-media; picture-in-picture; fullscreen"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <h3 class="h5 mt-3">{video.title}</h3>
+        <p>{video.summary}</p>
+        <a href={`https://www.youtube.com/watch?v=${id}`}>{fa ? 'دیدن این ویدیو در یوتیوب' : 'Watch this video on YouTube'}</a>
+      </article>
+    ))}
+  </div>
+  <p class="mt-4 mb-0"><a href={YOUTUBE}>{fa ? 'کانال یوتیوب میترا بهبودی' : 'Mitra Behboudi’s YouTube channel'}</a></p>
+</section>

@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import { ARTICLE_PATHS, articleDate, articlesIn } from '../lib/articles';
+import { SITE_URL, type Lang } from '../data/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const fa = lang === 'fa';
+const path = ARTICLE_PATHS[lang];
+const altPath = ARTICLE_PATHS[fa ? 'en' : 'fa'];
+const home = fa ? '/fa' : '/';
+const homeName = fa ? 'خانه' : 'Home';
+const name = fa ? 'مقالات' : 'Articles';
+const title = fa ? 'مقالات روان‌درمانی به زبان فارسی | میترا بهبودی' : 'Psychotherapy Articles | Mitra Behboudi';
+const description = fa
+  ? 'نوشته‌هایی کوتاه به زبان فارسی درباره سلامت روان، مهاجرت و پیدا کردن روان‌درمانگر فارسی‌زبان در تورنتو و انتاریو.'
+  : 'Guides to finding a therapist, checking credentials, and getting started with psychotherapy in Toronto and Ontario.';
+const list = await articlesIn(lang);
+const schema = [{
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: homeName, item: `${SITE_URL}${home}` },
+    { '@type': 'ListItem', position: 2, name, item: `${SITE_URL}${path}` },
+  ],
+}];
+---
+<Base lang={lang} path={path} altPath={altPath} title={title} description={description} schema={schema}>
+  <div class="container topic">
+    <nav class="crumbs" aria-label={fa ? 'مسیر' : 'Breadcrumb'}><a href={home}>{homeName}</a> / <span>{name}</span></nav>
+    <h1>{name}</h1>
+    <p class="lead-p">{description}</p>
+    <ul class="article-list">
+      {list.map((article) => (
+        <li>
+          <a href={`${path}/${article.slug}`}><h2>{article.data.title}</h2></a>
+          <p class="meta"><time datetime={article.data.date.toISOString().slice(0, 10)}>{articleDate(article.data.date, lang)}</time></p>
+          <p>{article.data.description}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>

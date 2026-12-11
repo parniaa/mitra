@@ -9,6 +9,8 @@ export async function articlesIn(lang: Lang) {
     .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 
-export function faDate(d: Date) {
-  return new Intl.DateTimeFormat('fa-IR', { dateStyle: 'long', timeZone: 'UTC' }).format(d);
+export function articleDate(date: Date, lang: Lang) {
+  return new Intl.DateTimeFormat(lang === 'fa' ? 'fa-IR' : 'en-CA', { dateStyle: 'long', timeZone: 'UTC' }).format(date);
 }
+
+export const ARTICLE_PATHS = { en: '/articles', fa: '/fa/articles' } as const;

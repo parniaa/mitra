@@ -1,7 +1,8 @@
 ---
-import { CALENDLY_URL, EMAIL, PHONE, PHONE_DISPLAY, TITLE_EN, TITLE_FA, type Lang } from '../data/site';
+import { CALENDLY_URL, CONSULTATION, EMAIL, PHONE, PHONE_DISPLAY, PROFILE_PATHS, TITLE_EN, TITLE_FA, type Lang } from '../data/site';
 import { services } from '../data/topics';
 import { faqEn, faqFa } from '../data/faq';
+import Videos from './Videos.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -21,7 +22,6 @@ const t = fa ? {
   kicker: `${TITLE_FA} · فارسی و انگلیسی`,
   h1: 'روان‌درمانی و هنردرمانی به زبان فارسی در تورنتو و انتاریو',
   sub: 'در پرتو آگاهی و مهربانی، خود آغاز به بهبودی می‌کند',
-  cta: 'رزرو مشاوره رایگان ۱۵ دقیقه‌ای',
   about: 'درباره من',
   aboutP: [
     'من روان‌درمانگر ثبت‌شده (Qualifying) در کالج روان‌درمانگران ثبت‌شده انتاریو (CRPO) و هنردرمانگر آموزش‌دیده از طریق انجمن هنردرمانی کانادا (CATA) هستم. به بزرگسالان، نوجوانان و خانواده‌هایی که با اضطراب، افسردگی، تروما، پرسش‌های هویتی و گذارهای زندگی روبه‌رو هستند، روان‌درمانی آگاه به تروما و متناسب با فرهنگ ارائه می‌دهم.',
@@ -46,12 +46,11 @@ const t = fa ? {
   contactH: 'تماس',
   ready: 'آماده‌اید شروع کنید؟',
   readyP: 'یک مشاوره رایگان رزرو کنید یا سوالاتتان را بپرسید.',
-  email: 'ایمیل', phone: 'تلفن', bookNow: 'هم‌اکنون رزرو کنید',
+  email: 'ایمیل', phone: 'تلفن',
 } : {
   kicker: `${TITLE_EN} · English & Persian (Farsi)`,
   h1: 'Psychotherapy & Art Therapy in Toronto for Anxiety, Trauma and Life Transitions',
   sub: 'In the light of awareness and compassion, the self begins to heal',
-  cta: 'Book a Free 15-Minute Consultation',
   about: 'About Me',
   aboutP: [
     'I am a Registered Psychotherapist (Qualifying) with the College of Registered Psychotherapists of Ontario (CRPO) and an Art Therapist trained through the Canadian Art Therapy Association (CATA). I provide culturally sensitive, trauma-informed psychotherapy to adults, youth, and families navigating anxiety, depression, trauma, identity concerns, and life transitions.',
@@ -76,7 +75,7 @@ const t = fa ? {
   contactH: 'Contact',
   ready: 'Ready to start your journey?',
   readyP: 'Book a free consultation or reach out with your questions.',
-  email: 'Email', phone: 'Phone', bookNow: 'Book Now',
+  email: 'Email', phone: 'Phone',
 };
 ---
 <section class="hero">
@@ -84,7 +83,7 @@ const t = fa ? {
     <p class="hero-kicker">{t.kicker}</p>
     <h1 class="hero-title">{t.h1}</h1>
     <p class="hero-subtitle">{t.sub}</p>
-    <a href={CALENDLY_URL} data-book target="_blank" rel="noopener" class="btn btn-primary btn-lg hero-btn">{t.cta}</a>
+    <a href={CALENDLY_URL} data-book target="_blank" rel="noopener" class="btn btn-primary btn-lg hero-btn">{CONSULTATION[lang].book}</a>
   </div>
 </section>
 
@@ -97,6 +96,7 @@ const t = fa ? {
   <div class="row align-items-center">
     <div class="col-md-7">
       {t.aboutP.map((p) => <p class="about-p">{p}</p>)}
+      <p><a href={PROFILE_PATHS[lang]}>{fa ? 'آشنایی با میترا و بررسی مدرک ثبت‌نام' : 'Meet Mitra and verify her credentials'}</a></p>
     </div>
     <div class="col-md-5 text-center mt-4 mt-md-0">
       <img src="/mitra-behboudi.jpg" alt={t.photoAlt} class="about-image" width="502" height="584" loading="lazy" />
@@ -168,6 +168,8 @@ const t = fa ? {
   ))}
 </section>
 
+<Videos lang={lang} />
+
 <div id="contact" class="section-heading-wrap">
   <span class="section-heading-badge" aria-hidden="true"></span>
   <h2 class="section-heading">{t.contactH}</h2>
@@ -182,7 +184,7 @@ const t = fa ? {
         <li style="margin-bottom:0.5rem"><strong>{t.email}:</strong> <a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
         <li><strong>{t.phone}:</strong> <a href={`tel:${PHONE}`} dir="ltr">{PHONE_DISPLAY}</a></li>
       </ul>
-      <a href={CALENDLY_URL} data-book target="_blank" rel="noopener" class="btn btn-primary">{t.bookNow}</a>
+      <a href={CALENDLY_URL} data-book target="_blank" rel="noopener" class="btn btn-primary">{CONSULTATION[lang].book}</a>
     </div>
     <div class="col-md-5 text-center">
       <img src="/mb.png" alt="" width="180" height="180" style="max-width:180px;height:auto" loading="lazy" />

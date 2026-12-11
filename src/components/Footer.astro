@@ -1,5 +1,6 @@
 ---
-import { EMAIL, PHONE, PHONE_DISPLAY, LINKEDIN, INSTAGRAM, TITLE_EN, TITLE_FA, type Lang } from '../data/site';
+import { EMAIL, PHONE, PHONE_DISPLAY, LINKEDIN, INSTAGRAM, PRACTICE_POSTAL_CODE, PROFILE_PATHS, TITLE_EN, TITLE_FA, type Lang } from '../data/site';
+import { ARTICLE_PATHS } from '../lib/articles';
 import { services, areas } from '../data/topics';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -12,10 +13,13 @@ const year = new Date().getFullYear();
     <div>
       <h2>{fa ? 'روان‌درمانی میترا بهبودی' : 'Mitra Behboudi Psychotherapy'}</h2>
       <p style="font-size:0.9rem;margin:0 0 0.4rem">{fa ? TITLE_FA : TITLE_EN}</p>
-      <p style="font-size:0.9rem;margin:0">{fa ? 'تورنتو و نورث یورک · آنلاین در سراسر انتاریو' : 'Toronto & North York · Online across Ontario'}</p>
+      <p style="font-size:0.9rem;margin:0">
+        {fa ? 'نورث یورک، انتاریو' : 'North York, ON'} <bdi dir="ltr">{PRACTICE_POSTAL_CODE}</bdi> · {fa ? 'آنلاین در سراسر انتاریو' : 'Online across Ontario'}
+      </p>
       <ul style="margin-top:0.6rem">
         <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
         <li><a href={`tel:${PHONE}`} dir="ltr">{PHONE_DISPLAY}</a></li>
+        <li><a href={PROFILE_PATHS[lang]}>{fa ? 'درباره میترا' : 'About Mitra'}</a></li>
       </ul>
     </div>
     <div>
@@ -26,7 +30,7 @@ const year = new Date().getFullYear();
       <h2>{fa ? 'مناطق' : 'Areas'}</h2>
       <ul>
         {areas.map((s) => <li><a href={`${prefix}${s.slug}`}>{fa ? s.fa.nav : s.en.nav}</a></li>)}
-        <li><a href="/fa/articles" lang="fa">مقالات فارسی</a></li>
+        <li><a href={ARTICLE_PATHS[lang]}>{fa ? 'مقالات فارسی' : 'Articles'}</a></li>
       </ul>
     </div>
   </div>

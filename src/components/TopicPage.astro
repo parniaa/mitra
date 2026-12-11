@@ -1,8 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-import { CALENDLY_URL, SITE_URL, type Lang } from '../data/site';
+import { CALENDLY_URL, CONSULTATION, SITE_URL, type Lang } from '../data/site';
 import { topics, type Topic } from '../data/topics';
-import { articlesIn } from '../lib/articles';
+import { ARTICLE_PATHS, articlesIn } from '../lib/articles';
 
 interface Props { topic: Topic; lang: Lang }
 const { topic, lang } = Astro.props;
@@ -13,7 +13,7 @@ const altPath = fa ? `/${topic.slug}` : `/fa/${topic.slug}`;
 const home = fa ? '/fa' : '/';
 const homeName = fa ? 'خانه' : 'Home';
 const others = topics.filter((t) => t.slug !== topic.slug);
-const relatedArticles = fa ? (await articlesIn('fa')).filter((a) => a.data.related.includes(topic.slug)) : [];
+const relatedArticles = (await articlesIn(lang)).filter((a) => a.data.related.includes(topic.slug));
 
 const schema = [
   {
@@ -52,14 +52,14 @@ const schema = [
       </section>
     ))}
     <div class="contact-section cta-box">
-      <h2 style="margin-top:0">{fa ? 'گفت‌وگوی رایگان ۱۵ دقیقه‌ای' : 'Free 15-minute consultation'}</h2>
-      <p>{fa ? 'یک زمان کوتاه رزرو کنید تا درباره آنچه دنبالش هستید صحبت کنیم و ببینیم همکاری ما مناسب شما هست یا نه.' : 'Book a short call to talk about what you are looking for and see whether working together feels right.'}</p>
-      <a href={CALENDLY_URL} data-book target="_blank" rel="noopener" class="btn btn-primary">{fa ? 'رزرو مشاوره رایگان' : 'Book a Free Consultation'}</a>
+      <h2 style="margin-top:0">{CONSULTATION[lang].title}</h2>
+      <p>{fa ? 'برای گفت‌وگو درباره نیازها و هدف‌هایتان، یک مشاوره رایگان رزرو کنید.' : 'Book a free consultation to talk about your needs and goals.'}</p>
+      <a href={CALENDLY_URL} data-book target="_blank" rel="noopener" class="btn btn-primary">{CONSULTATION[lang].book}</a>
     </div>
     {relatedArticles.length > 0 && (
       <section>
-        <h2>مقاله‌های مرتبط</h2>
-        <ul class="related">{relatedArticles.map((a) => <li><a href={`/fa/articles/${a.slug}`}>{a.data.title}</a></li>)}</ul>
+        <h2>{fa ? 'مقاله‌های مرتبط' : 'Related articles'}</h2>
+        <ul class="related">{relatedArticles.map((a) => <li><a href={`${ARTICLE_PATHS[lang]}/${a.slug}`}>{a.data.title}</a></li>)}</ul>
       </section>
     )}
     <section>

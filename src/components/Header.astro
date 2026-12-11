@@ -1,11 +1,12 @@
 ---
-import { CALENDLY_URL, type Lang } from '../data/site';
+import { CALENDLY_URL, CONSULTATION, type Lang } from '../data/site';
+import { ARTICLE_PATHS } from '../lib/articles';
 interface Props { lang: Lang; altPath?: string }
 const { lang, altPath } = Astro.props;
 const home = lang === 'fa' ? '/fa' : '/';
 const t = lang === 'fa'
-  ? { about: 'درباره من', services: 'خدمات', faq: 'سوالات متداول', contact: 'تماس', book: 'مشاوره رایگان', switchLabel: 'English', switchTo: altPath ?? '/', menu: 'منو' }
-  : { about: 'About', services: 'Services', faq: 'FAQ', contact: 'Contact', book: 'Book Free Consult', switchLabel: 'فارسی', switchTo: altPath ?? '/fa', menu: 'Toggle navigation' };
+  ? { about: 'درباره من', services: 'خدمات', faq: 'سوالات متداول', contact: 'تماس', switchLabel: 'English', switchTo: altPath ?? '/', menu: 'منو' }
+  : { about: 'About', services: 'Services', faq: 'FAQ', contact: 'Contact', switchLabel: 'فارسی', switchTo: altPath ?? '/fa', menu: 'Toggle navigation' };
 const anchor = (id: string) => `${home === '/' ? '' : home}/#${id}`.replace('/fa/#', '/fa#');
 ---
 <nav class="navbar navbar-expand-lg navbar-light fixed-top">
@@ -23,9 +24,10 @@ const anchor = (id: string) => `${home === '/' ? '' : home}/#${id}`.replace('/fa
         <li class="nav-item"><a class="nav-link" href={anchor('about')}>{t.about}</a></li>
         <li class="nav-item"><a class="nav-link" href={anchor('services')}>{t.services}</a></li>
         <li class="nav-item"><a class="nav-link" href={anchor('faq')}>{t.faq}</a></li>
-        {lang === 'fa' && <li class="nav-item"><a class="nav-link" href="/fa/articles">مقالات</a></li>}
+        <li class="nav-item"><a class="nav-link" href={ARTICLE_PATHS[lang]}>{lang === 'fa' ? 'مقالات' : 'Articles'}</a></li>
+        <li class="nav-item"><a class="nav-link" href={anchor('videos')}>{lang === 'fa' ? 'ویدیوها' : 'Videos'}</a></li>
         <li class="nav-item"><a class="nav-link" href={anchor('contact')}>{t.contact}</a></li>
-        <li class="nav-item ms-lg-2"><a href={CALENDLY_URL} data-book target="_blank" rel="noopener" class="btn btn-primary btn-sm">{t.book}</a></li>
+        <li class="nav-item ms-lg-2"><a href={CALENDLY_URL} data-book target="_blank" rel="noopener" class="btn btn-primary btn-sm">{CONSULTATION[lang].book}</a></li>
       </ul>
     </div>
   </div>
