@@ -4,20 +4,33 @@ import type { Lang } from '../data/site';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const fa = lang === 'fa';
-const url = 'https://www.instagram.com/reel/Dg0NnVvBS6t/';
+const reels = [
+  'https://www.instagram.com/reel/DeAZL82IL3o/',
+  'https://www.instagram.com/reel/DdqAxcnIQK8/',
+  'https://www.instagram.com/reel/C-a5ZLIvXN3/',
+];
 ---
 <div class="section-heading-wrap">
   <span class="section-heading-badge" aria-hidden="true"></span>
-  <h2 id="instagram-reels" class="section-heading">{fa ? 'تازه‌ترین ریلز میترا' : 'Mitra’s Latest Instagram Reel'}</h2>
+  <h2 id="instagram-reels" class="section-heading">{fa ? 'ریلزهای اینستاگرام میترا' : 'Mitra’s Instagram Reels'}</h2>
   <div class="section-heading-line" aria-hidden="true"></div>
 </div>
 <section class="container section" aria-labelledby="instagram-reels">
-  <div class="row justify-content-center">
-    <div class="col-md-8 col-lg-6">
-      <blockquote class="instagram-media mx-auto" data-instgrm-captioned="" data-instgrm-permalink={url} data-instgrm-version="14">
-        <a href={url}>{fa ? 'تماشای این ریلز در اینستاگرام' : 'Watch this Reel on Instagram'}</a>
-      </blockquote>
-    </div>
+  <div class="row justify-content-center g-4">
+    {reels.map((url) => (
+      <div class="col-md-8 col-lg-4">
+        <blockquote class="instagram-media mx-auto" data-instgrm-captioned="" data-instgrm-permalink={url} data-instgrm-version="14">
+          <a href={url}>{fa ? 'تماشای این ریلز در اینستاگرام' : 'Watch this Reel on Instagram'}</a>
+        </blockquote>
+      </div>
+    ))}
   </div>
 </section>
 <script is:inline async src="https://www.instagram.com/embed.js"></script>
+
+<style>
+  section :global(.instagram-media) {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+</style>
