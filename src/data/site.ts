@@ -1,5 +1,5 @@
 export const SITE_URL = 'https://www.mitrabehboudi.com';
-export const CALENDLY_URL = 'https://calendly.com/parniaa/30min';
+export const CALENDLY_URL = 'https://calendly.com/mitratherapy/initial-therapy-session';
 export const EMAIL = 'mitratherapy@gmail.com';
 export const PHONE = '+16478647160';
 export const PHONE_DISPLAY = '+1 647-864-7160';
