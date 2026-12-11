@@ -1,9 +1,13 @@
 ---
 import { YOUTUBE, type Lang } from '../data/site';
+import { ARTICLE_PATHS, articlesIn } from '../lib/articles';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const fa = lang === 'fa';
+const videoArticles = new Map((await articlesIn(lang)).flatMap(({ data, slug }) =>
+  data.video ? [[data.video.youtubeId, `${ARTICLE_PATHS[lang]}/${slug}`] as const] : [],
+));
 const videos = [
   {
     id: 'sOCIJg8_Qvw',
@@ -52,6 +56,9 @@ const videos = [
         <h3 class="h5 mt-3">{video.title}</h3>
         <p>{video.summary}</p>
         <a href={`https://www.youtube.com/watch?v=${id}`}>{fa ? 'دیدن این ویدیو در یوتیوب' : 'Watch this video on YouTube'}</a>
+        {videoArticles.has(id) && (
+          <p class="mt-2"><a href={videoArticles.get(id)}>{fa ? 'خواندن خلاصه ویدیو' : 'Read the video summary'}</a></p>
+        )}
       </article>
     ))}
   </div>

@@ -26,8 +26,21 @@ const { Content } = await render(article);
 const d = article.data;
 const path = `${archive}/${article.slug}`;
 const related = d.related.map((s) => topics.find((t) => t.slug === s)).filter((t) => t !== undefined);
+const video = d.video;
+const embedUrl = video && `https://www.youtube-nocookie.com/embed/${video.youtubeId}`;
 const schema = [
-  {
+  video ? {
+    '@type': 'VideoObject',
+    name: d.title,
+    description: d.description,
+    inLanguage: video.language,
+    thumbnailUrl: video.thumbnail,
+    uploadDate: video.uploadDate,
+    duration: video.duration,
+    embedUrl,
+    mainEntityOfPage: `${SITE_URL}${path}`,
+    creator: { '@id': `${SITE_URL}/#mitra` },
+  } : {
     '@type': 'BlogPosting',
     headline: d.title,
     description: d.description,
@@ -53,7 +66,23 @@ const schema = [
   <article class="container topic">
     <nav class="crumbs" aria-label={fa ? 'مسیر' : 'Breadcrumb'}><a href={home}>{homeName}</a> / <a href={archive}>{archiveName}</a></nav>
     <h1>{d.title}</h1>
-    <p class="meta">{fa ? 'نوشته' : 'By'} <a href={PROFILE_PATHS[lang]}>{fa ? 'میترا بهبودی' : 'Mitra Behboudi'}</a> · {fa ? TITLE_FA : TITLE_EN} · <time datetime={d.date.toISOString().slice(0, 10)}>{articleDate(d.date, lang)}</time>{d.updated && <> · {fa ? 'به‌روزرسانی' : 'Updated'} <time datetime={d.updated.toISOString().slice(0, 10)}>{articleDate(d.updated, lang)}</time></>}</p>
+    <p class="meta">{video ? (fa ? 'ویدیو از' : 'Video by') : (fa ? 'نوشته' : 'By')} <a href={PROFILE_PATHS[lang]}>{fa ? 'میترا بهبودی' : 'Mitra Behboudi'}</a> · {fa ? TITLE_FA : TITLE_EN} · <time datetime={d.date.toISOString().slice(0, 10)}>{articleDate(d.date, lang)}</time>{d.updated && <> · {fa ? 'به‌روزرسانی' : 'Updated'} <time datetime={d.updated.toISOString().slice(0, 10)}>{articleDate(d.updated, lang)}</time></>}</p>
+    {video && (
+      <div class="mb-4">
+        <div class="ratio ratio-16x9">
+          <iframe
+            src={embedUrl}
+            title={d.title}
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="encrypted-media; picture-in-picture; fullscreen"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <p class="mt-2">
+          <a href={`https://www.youtube.com/watch?v=${video.youtubeId}`}>{fa ? 'دیدن ویدیو در یوتیوب' : 'Watch the video on YouTube'}</a>
+        </p>
+      </div>
+    )}
     <div class="prose"><Content /></div>
     <div class="contact-section cta-box">
       <h2 style="margin-top:0">{CONSULTATION[lang].title}</h2>
