@@ -4,7 +4,7 @@ export const EMAIL = 'mitratherapy@gmail.com';
 export const PHONE = '+16478647160';
 export const PHONE_DISPLAY = '+1 647-864-7160';
 export const LINKEDIN = 'https://www.linkedin.com/in/mitrabehboudi/';
-export const INSTAGRAM = 'https://www.instagram.com/mitra_bhb';
+export const INSTAGRAM = 'https://www.instagram.com/mitra_behboudi/';
 export const YOUTUBE = 'https://www.youtube.com/@MitraBehboudi';
 export const CRPO_PROFILE = 'https://my.crpo.ca/Portal/Content/Public-Register/Public-Register-Profile.aspx?ID=34914&ck=FF14027C-8564-4083-BE95-EA12331E4F2C';
 export const PRACTICE_POSTAL_CODE = 'M2N 1H7';

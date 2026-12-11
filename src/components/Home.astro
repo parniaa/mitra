@@ -3,6 +3,7 @@ import { CALENDLY_URL, CONSULTATION, EMAIL, PHONE, PHONE_DISPLAY, PROFILE_PATHS,
 import { services } from '../data/topics';
 import { faqEn, faqFa } from '../data/faq';
 import Videos from './Videos.astro';
+import InstagramReels from './InstagramReels.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -169,6 +170,7 @@ const t = fa ? {
 </section>
 
 <Videos lang={lang} />
+<InstagramReels lang={lang} />
 
 <div id="contact" class="section-heading-wrap">
   <span class="section-heading-badge" aria-hidden="true"></span>

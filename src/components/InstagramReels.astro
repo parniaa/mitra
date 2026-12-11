@@ -1,0 +1,42 @@
+---
+import { INSTAGRAM, type Lang } from '../data/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const fa = lang === 'fa';
+const reels = [
+  {
+    id: 'Dg0NnVvBS6t',
+    en: 'What Silence Can Mean in a Relationship',
+    fa: 'سکوت در رابطه چه معنایی می‌تواند داشته باشد؟',
+  },
+  {
+    id: 'DgzCT4ohhUl',
+    en: 'Learning to Live With Grief',
+    fa: 'یاد گرفتن زندگی با سوگ',
+  },
+];
+---
+<div class="section-heading-wrap">
+  <span class="section-heading-badge" aria-hidden="true"></span>
+  <h2 id="instagram-reels" class="section-heading">{fa ? 'ریلزهای اینستاگرام میترا' : 'Mitra’s Instagram Reels'}</h2>
+  <div class="section-heading-line" aria-hidden="true"></div>
+</div>
+<section class="container section" aria-labelledby="instagram-reels">
+  <div class="row g-4">
+    {reels.map((reel) => {
+      const url = `https://www.instagram.com/reel/${reel.id}/`;
+      return (
+        <article class="col-md-6">
+          <h3 class="h5">{reel[lang]}</h3>
+          <blockquote class="instagram-media" data-instgrm-permalink={url} data-instgrm-version="14">
+            <a href={url}>{fa ? 'تماشای این ریلز در اینستاگرام' : 'Watch this Reel on Instagram'}</a>
+          </blockquote>
+          <p><a href={url}>{fa ? 'باز کردن در اینستاگرام' : 'Open in Instagram'}</a></p>
+        </article>
+      );
+    })}
+  </div>
+  <p class="mt-4 mb-0"><a href={`${INSTAGRAM}reels/`}>{fa ? 'ریلزهای بیشتر در اینستاگرام' : 'More Reels on Instagram'}</a></p>
+</section>
+<script is:inline async src="https://www.instagram.com/embed.js"></script>
