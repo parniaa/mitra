@@ -16,8 +16,8 @@ export const TITLE_FA = 'روان‌درمانگر ثبت‌شده (Qualifying)'
 export type Lang = 'en' | 'fa';
 export const PROFILE_PATHS = { en: '/about', fa: '/fa/about' } as const;
 export const CONSULTATION = {
-  en: { title: 'Free consultation', book: 'Book a Free Consultation' },
-  fa: { title: 'مشاوره رایگان', book: 'رزرو مشاوره رایگان' },
+  en: { title: 'Free 15-minute consultation', book: 'Book a Free Consultation' },
+  fa: { title: 'مشاوره رایگان ۱۵ دقیقه‌ای', book: 'رزرو مشاوره رایگان' },
 } as const;
 
 /** One JSON-LD graph shared by every page: the practice and the person. */

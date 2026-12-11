@@ -31,11 +31,11 @@ const videos = [
 ---
 <div id="videos" class="section-heading-wrap">
   <span class="section-heading-badge" aria-hidden="true"></span>
-  <h2 class="section-heading">{fa ? 'ویدیوهای میترا در یوتیوب' : 'Mitra’s YouTube Videos'}</h2>
+  <h2 id="videos-heading" class="section-heading">{fa ? 'ویدیوهای میترا در یوتیوب' : 'Mitra’s YouTube Videos'}</h2>
   <div class="section-heading-line" aria-hidden="true"></div>
 </div>
-<section class="container section" aria-labelledby="videos">
-  <p>{fa ? 'ویدیوهای آموزشی به زبان فارسی درباره سلامت روان، اضطراب و افسردگی.' : 'Educational videos in Persian about mental health, anxiety, and depression.'}</p>
+<section class="container section" aria-labelledby="videos-heading">
+  <p>{fa ? 'میترا در کانال یوتیوبش به فارسی درباره سلامت روان، خودشناسی و روابط صحبت می‌کند و به موضوع‌هایی مانند اضطراب، افسردگی، تروما و تنظیم هیجان می‌پردازد.' : 'Mitra’s Persian-language channel explores mental health, self-understanding, and relationships, with videos on topics such as anxiety, depression, trauma, and emotional regulation.'}</p>
   <div class="row g-4">
     {videos.map(({ id, [lang]: video }) => (
       <article class="col-md-6">

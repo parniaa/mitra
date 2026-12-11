@@ -424,7 +424,7 @@ export const topics: Topic[] = [
       nav: 'Toronto & North York',
       intro: [
         'I’m Mitra Behboudi, a Registered Psychotherapist (Qualifying) based in North York. I work with adults, teens, couples and families. You can speak Persian (Farsi) for the entire session, speak English, or switch between the two.',
-        'Most sessions are by secure video across Ontario. Contact me to confirm the location and availability of limited in-person sessions in Toronto. In a free consultation we can discuss what brings you to therapy, how I work, and whether we’re a good fit.',
+        'Most sessions are by secure video across Ontario. Contact me to confirm the location and availability of limited in-person sessions in Toronto. In a free 15-minute video consultation we can discuss what brings you to therapy, how I work, and whether we’re a good fit.',
       ],
       sections: [
         {
@@ -459,7 +459,7 @@ export const topics: Topic[] = [
       nav: 'تورنتو و نورث یورک',
       intro: [
         'من میترا بهبودی هستم، روان‌درمانگر ثبت‌شده (Qualifying) در نورث یورک. با بزرگسالان، نوجوانان، زوج‌ها و خانواده‌ها کار می‌کنم. می‌توانید تمام جلسه را به فارسی یا انگلیسی صحبت کنید، یا بین دو زبان جابه‌جا شوید.',
-        'بیشتر جلسات در سراسر انتاریو به‌صورت ویدیویی امن برگزار می‌شوند. برای اطلاع از مکان و زمان جلسات حضوری محدود در تورنتو تماس بگیرید. در مشاوره رایگان می‌توانیم درباره دلیل مراجعه و شیوه کارم صحبت کنیم و ببینیم آیا همکاری ما برایتان مناسب است.',
+        'بیشتر جلسات در سراسر انتاریو به‌صورت ویدیویی امن برگزار می‌شوند. برای اطلاع از مکان و زمان جلسات حضوری محدود در تورنتو تماس بگیرید. در مشاوره ویدیویی رایگان ۱۵ دقیقه‌ای می‌توانیم درباره دلیل مراجعه و شیوه کارم صحبت کنیم و ببینیم آیا همکاری ما برایتان مناسب است.',
         'توجه: عنوان «روانشناس» (Psychologist) در انتاریو عنوانی جداگانه و حمایت‌شده است. من روان‌درمانگر هستم و خدمات روان‌درمانی و مشاوره ارائه می‌دهم.',
       ],
       sections: [
@@ -499,7 +499,7 @@ export const topics: Topic[] = [
       nav: 'Online in Ontario',
       intro: [
         'I offer secure video therapy to adults, teens, couples and families across Ontario. You can speak Persian (Farsi) for the entire session, speak English, or switch between the two.',
-        'In a free consultation we can talk about what you’re looking for, how online sessions work, and whether my approach fits your needs.',
+        'In a free 15-minute video consultation we can talk about what you’re looking for, how online sessions work, and whether my approach fits your needs.',
       ],
       sections: [
         {
@@ -533,7 +533,7 @@ export const topics: Topic[] = [
       nav: 'آنلاین در انتاریو',
       intro: [
         'برای بزرگسالان، نوجوانان، زوج‌ها و خانواده‌ها در سراسر انتاریو جلسات ویدیویی امن برگزار می‌کنم. می‌توانید تمام جلسه را به فارسی یا انگلیسی صحبت کنید، یا بین دو زبان جابه‌جا شوید.',
-        'در مشاوره رایگان می‌توانیم درباره نیازهایتان، شیوه برگزاری جلسات آنلاین و تناسب رویکرد درمانی‌ام با آنچه می‌خواهید صحبت کنیم.',
+        'در مشاوره ویدیویی رایگان ۱۵ دقیقه‌ای می‌توانیم درباره نیازهایتان، شیوه برگزاری جلسات آنلاین و تناسب رویکرد درمانی‌ام با آنچه می‌خواهید صحبت کنیم.',
       ],
       sections: [
         {
