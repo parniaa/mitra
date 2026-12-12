@@ -49,6 +49,7 @@ const schema = [
         <h2>{s.h}</h2>
         {s.p?.map((p) => <p>{p}</p>)}
         {s.list && <ul>{s.list.map((li) => <li>{li}</li>)}</ul>}
+        {s.link && <p><a href={s.link.href}>{s.link.label}</a></p>}
       </section>
     ))}
     <div class="contact-section cta-box">

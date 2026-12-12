@@ -2,7 +2,7 @@
 // Every claim here must stay true of Mitra's practice and within CRPO advertising
 // rules: no testimonials, no promised outcomes, no "best"/"expert" superlatives.
 
-export type Section = { h: string; p?: string[]; list?: string[] };
+export type Section = { h: string; p?: string[]; list?: string[]; link?: { label: string; href: string } };
 export type TopicCopy = {
   title: string;       // <title>, under ~60 characters
   description: string; // meta description, under ~155 characters
@@ -32,6 +32,136 @@ const WAYS_FA: Section = {
     'بسیاری از بیمه‌های تکمیلی (extended health) هزینه روان‌درمانگر ثبت‌شده (Qualifying) را پوشش می‌دهند. لطفاً پوشش بیمه خود را بررسی کنید.',
   ],
 };
+
+type LocationCopy = {
+  city: string;
+  description: string;
+  focus: string;
+  resource: string;
+  resourceLabel: string;
+};
+
+const yorkRegionLocations = [
+  {
+    slug: 'newmarket',
+    resourceUrl: 'https://www.newmarketpl.ca/community/newcomers',
+    en: {
+      city: 'Newmarket',
+      description: 'Online psychotherapy for Newmarket residents in Farsi or English. Support for anxiety, life changes, and immigration stress.',
+      focus: 'If you’re adjusting to life in Newmarket after a move, therapy can give you space to talk about what you miss, the pressure to settle in quickly, or changes in your sense of identity.',
+      resource: 'Newmarket Public Library lists settlement and language-learning services if you’re looking for practical support as you settle in.',
+      resourceLabel: 'Newmarket Public Library newcomer resources',
+    },
+    fa: {
+      city: 'نیومارکت',
+      description: 'روان‌درمانی آنلاین به فارسی یا انگلیسی برای ساکنان نیومارکت، با تمرکز بر اضطراب، تغییرات زندگی و فشارهای مهاجرت.',
+      focus: 'اگر تازه به نیومارکت آمده‌اید، در جلسات می‌توانید درباره دلتنگی، فشار برای جا افتادن در محیط جدید یا تغییر حس هویتتان صحبت کنید.',
+      resource: 'کتابخانه عمومی نیومارکت فهرستی از خدمات اسکان و یادگیری زبان برای تازه‌واردان دارد.',
+      resourceLabel: 'منابع تازه‌واردان در کتابخانه عمومی نیومارکت',
+    },
+  },
+  {
+    slug: 'richmond-hill',
+    resourceUrl: 'https://www.rhpl.ca/browse-the-library/resources-for/newcomers-to-canada',
+    en: {
+      city: 'Richmond Hill',
+      description: 'Online psychotherapy for Richmond Hill residents. Speak Farsi, English, or both for support with relationships, anxiety, and life transitions.',
+      focus: 'It may feel easier to speak about family expectations, boundaries, or grief in Persian. You can speak Farsi for the full session or switch to English when a phrase fits better.',
+      resource: 'Richmond Hill Public Library offers information about language resources and local settlement programs for people new to Canada.',
+      resourceLabel: 'Richmond Hill Public Library resources for newcomers',
+    },
+    fa: {
+      city: 'ریچموندهیل',
+      description: 'روان‌درمانی آنلاین به فارسی، انگلیسی یا هر دو برای ساکنان ریچموندهیل، برای مسائل رابطه، اضطراب و تغییرات زندگی.',
+      focus: 'گاهی حرف زدن درباره انتظارهای خانواده، حد و مرزها یا سوگ به فارسی راحت‌تر است. می‌توانید تمام جلسه را به فارسی صحبت کنید و هر جا بیان منظورتان به انگلیسی راحت‌تر است، زبان را عوض کنید.',
+      resource: 'کتابخانه عمومی ریچموندهیل اطلاعاتی درباره منابع یادگیری زبان و برنامه‌های محلی اسکان تازه‌واردان دارد.',
+      resourceLabel: 'منابع تازه‌واردان در کتابخانه عمومی ریچموندهیل',
+    },
+  },
+  {
+    slug: 'aurora',
+    resourceUrl: 'https://aurorapl.ca/teens/',
+    en: {
+      city: 'Aurora',
+      description: 'Online psychotherapy for Aurora residents in Farsi or English, including support for teens and families navigating school and life changes.',
+      focus: 'For teens and families in Aurora, sessions can make room to talk through school pressure, communication at home, or changes in routines. During a consultation, parents and teens can ask how appointments would work for them.',
+      resource: 'Aurora Public Library lists local programs and activities for teens.',
+      resourceLabel: 'Aurora Public Library teen programs',
+    },
+    fa: {
+      city: 'آرورا',
+      description: 'روان‌درمانی آنلاین به فارسی یا انگلیسی برای ساکنان آرورا، از جمله حمایت از نوجوانان و خانواده‌ها در تغییرات مدرسه و زندگی.',
+      focus: 'نوجوانان و خانواده‌های ساکن آرورا می‌توانند در جلسات درباره فشار مدرسه، گفت‌وگو در خانه یا تغییر برنامه‌های روزمره صحبت کنند. والدین و نوجوانان می‌توانند در مشاوره اولیه درباره شیوه جلسات پرسش‌هایشان را مطرح کنند.',
+      resource: 'کتابخانه عمومی آرورا برنامه‌ها و فعالیت‌های محلی ویژه نوجوانان را معرفی می‌کند.',
+      resourceLabel: 'برنامه‌های نوجوانان در کتابخانه عمومی آرورا',
+    },
+  },
+  {
+    slug: 'markham',
+    resourceUrl: 'https://markhampubliclibrary.ca/job-seekers/',
+    en: {
+      city: 'Markham',
+      description: 'Online psychotherapy for Markham residents in Farsi or English. Discuss work stress, anxiety, and relationship concerns with Mitra Behboudi.',
+      focus: 'A change at work or a job search can affect routines and relationships at home. If you live in Markham, you can discuss those changes, work stress, or questions about identity by secure video in Farsi or English.',
+      resource: 'Markham Public Library offers a guide to job-search resources and employment support.',
+      resourceLabel: 'Markham Public Library resources for job seekers',
+    },
+    fa: {
+      city: 'مارکهام',
+      description: 'روان‌درمانی آنلاین به فارسی یا انگلیسی برای ساکنان مارکهام، برای فشار کاری، اضطراب و مسائل رابطه با میترا بهبودی.',
+      focus: 'تغییر شغل یا جست‌وجوی کار می‌تواند بر روال زندگی و روابط در خانه اثر بگذارد. اگر ساکن مارکهام هستید، می‌توانید در جلسات ویدیویی امن به فارسی یا انگلیسی درباره این تغییرها، فشار کاری یا پرسش‌های هویتی صحبت کنید.',
+      resource: 'کتابخانه عمومی مارکهام راهنمایی برای یافتن منابع کاریابی و خدمات پشتیبانی شغلی دارد.',
+      resourceLabel: 'منابع کاریابی کتابخانه عمومی مارکهام',
+    },
+  },
+] satisfies { slug: string; resourceUrl: string; en: LocationCopy; fa: LocationCopy }[];
+
+const yorkRegionTopics = yorkRegionLocations.map(({ slug, resourceUrl, en, fa }): Topic => ({
+  slug,
+  kind: 'area',
+  en: {
+    title: `Online Therapy in ${en.city} | English & Farsi`,
+    description: en.description,
+    h1: `Online Psychotherapy for ${en.city} Residents`,
+    nav: en.city,
+    intro: [
+      `I’m Mitra Behboudi, a Registered Psychotherapist (Qualifying) based in North York. I offer secure video therapy to adults, teens, couples and families in ${en.city}. Sessions can be in English, Persian (Farsi), or both.`,
+      en.focus,
+    ],
+    sections: [
+      {
+        h: 'What we can work on',
+        p: ['I offer individual, couples and family therapy for concerns such as anxiety, low mood, relationship difficulties and life transitions.'],
+      },
+      {
+        h: 'Booking and insurance',
+        p: ['Start with a free 15-minute video consultation. You can ask about the session fee, length and receipts. If you plan to use insurance, check whether your plan covers a Registered Psychotherapist (Qualifying). For limited in-person appointments in Toronto, contact me about the location and availability.'],
+      },
+      { h: 'Local resource', p: [en.resource], link: { label: en.resourceLabel, href: resourceUrl } },
+    ],
+  },
+  fa: {
+    title: `روان‌درمانی آنلاین به فارسی در ${fa.city}`,
+    description: fa.description,
+    h1: `روان‌درمانی آنلاین برای ساکنان ${fa.city}`,
+    nav: fa.city,
+    intro: [
+      `من میترا بهبودی هستم، روان‌درمانگر ثبت‌شده (Qualifying) در نورث یورک. برای بزرگسالان، نوجوانان، زوج‌ها و خانواده‌های ساکن ${fa.city} جلسات ویدیویی امن به فارسی، انگلیسی یا ترکیبی از هر دو زبان برگزار می‌کنم.`,
+      fa.focus,
+    ],
+    sections: [
+      {
+        h: 'در جلسات به چه موضوع‌هایی می‌پردازیم؟',
+        p: ['درمان فردی، زوج‌درمانی و خانواده‌درمانی ارائه می‌دهم. می‌توانیم درباره اضطراب، افت خلق، دشواری‌های رابطه یا تغییرات زندگی صحبت کنیم.'],
+      },
+      {
+        h: 'رزرو و پوشش بیمه',
+        p: ['می‌توانید با یک مشاوره ویدیویی رایگان ۱۵ دقیقه‌ای شروع کنید و درباره مدت و هزینه جلسات و رسید بپرسید. اگر بیمه دارید، بررسی کنید که خدمات روان‌درمانگر ثبت‌شده در رده Qualifying را پوشش می‌دهد یا نه. برای اطلاع از مکان و زمان جلسات حضوری محدود در تورنتو تماس بگیرید.'],
+      },
+      { h: 'منبع محلی', p: [fa.resource], link: { label: fa.resourceLabel, href: resourceUrl } },
+    ],
+  },
+}));
 
 export const topics: Topic[] = [
   {
@@ -561,6 +691,7 @@ export const topics: Topic[] = [
       ],
     },
   },
+  ...yorkRegionTopics,
 ];
 
 export const services = topics.filter((t) => t.kind === 'service');
